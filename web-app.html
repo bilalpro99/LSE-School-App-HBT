@@ -1,0 +1,1993 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LSE</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,Roboto,Arial,sans-serif;background:#0b1220;color:#eef2ff}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 140px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.3px}.logo span{color:#2dd4bf}
+.prof{display:flex;align-items:center;gap:8px;background:#16213a;border:1px solid #26365e;border-radius:999px;padding:5px 12px 5px 5px;color:#fff;font-weight:700}
+.prof img,.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2dd4bf;color:#06281f;display:flex;align-items:center;justify-content:center;font-weight:900}
+.card{background:linear-gradient(160deg,#16213a,#101a30);border:1px solid #26365e;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+h2{margin:4px 0 10px;font-size:20px}h3{margin:14px 0 8px}.muted{color:#9fb0d0;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#16213a;border:1px solid #26365e;border-radius:18px;padding:16px;color:#fff;text-align:left;font-size:15px;font-weight:800}
+.tile small{display:block;color:#9fb0d0;font-weight:600;margin-top:4px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:#2dd4bf;color:#052e26;font-weight:900;font-size:15px;margin:10px 0}
+.btn2{background:#1e2c4d;color:#fff;border:1px solid #33497c}.btnRed{background:#e11d48;color:#fff}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #33497c;background:#0e1830;color:#fff;font-size:15px;margin:6px 0 12px}
+label{font-size:13px;font-weight:700;color:#c7d2fe}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #223258}
+.row:last-child{border-bottom:0}.chip{display:inline-block;background:#123c36;color:#5eead4;border:1px solid #2dd4bf55;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.chip.red{background:#3f1220;color:#fda4af;border-color:#e11d4855}.chip.gold{background:#3a2f10;color:#fcd34d;border-color:#f59e0b55}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#0d1730;border-top:1px solid #26365e;display:flex;z-index:9}
+.nav button{flex:1;background:none;border:0;color:#9fb0d0;padding:12px 2px;font-weight:800;font-size:12px}.nav button.on{color:#2dd4bf}
+.back{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin:16px 0 20px;background:#1e2c4d;color:#fff;border:1px solid #33497c;border-radius:999px;padding:10px 16px;font-weight:800}
+.bigpic{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #2dd4bf;display:block;margin:8px auto;background:#2dd4bf}
+div.bigpic{display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#06281f}
+.profAvatar{padding:3px}.profAvatar .avatar,.profAvatar img{width:38px;height:38px;font-size:18px}
+.center{text-align:center}.ring{width:130px;height:130px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid #223258;text-align:left}
+.bar{height:12px;background:#223258;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal div{text-align:center;padding:9px 0;border-radius:10px;background:#13203c;font-size:13px}
+.cal .p{background:#064e3b;color:#6ee7b7}.cal .a{background:#4c0519;color:#fda4af}.cal .h{background:#1e2c4d;color:#64748b}
+/* v1.32: toast chhota pill neeche, screen na dhake, khud fade ho */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(8px);width:max-content;max-width:min(88vw,400px);background:#2dd4bf;color:#052e26;padding:10px 16px;border-radius:16px;font-size:13.5px;font-weight:700;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:99;pointer-events:none;opacity:0;transition:opacity .3s ease,transform .3s ease}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+img.full{width:100%;border-radius:14px;margin:8px 0}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid #2dd4bf;background:none;color:#2dd4bf;font-weight:900}.tick.done{background:#2dd4bf;color:#052e26}
+body.light{background:#f1f5f9;color:#0f172a}body.light .card{background:#fff;border-color:#cbd5e1;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+body.light .tile,body.light .prof{background:#fff;border-color:#cbd5e1;color:#0f172a}body.light .muted{color:#64748b}
+body.light input,body.light select,body.light textarea{background:#fff;border-color:#cbd5e1;color:#0f172a}
+body.light .btn2{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}body.light .nav{background:#fff;border-color:#cbd5e1}
+body.light .row{border-color:#e2e8f0}body.light .cal div{background:#e2e8f0}body.light label{color:#334155}
+.small{padding:9px 12px;width:auto;display:inline-block;margin:4px 4px 4px 0;font-size:13px}
+/* v1.7 Study Hub style profile: chhote pill button, koi bara dabba nahi */
+.picBtns{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 12px;flex-wrap:wrap}
+.pillBtn{padding:8px 16px;border-radius:999px;background:#1e2c4d;color:#fff;border:1px solid #33497c;font-weight:800;font-size:13px;line-height:1.2;transition:transform .15s ease,filter .15s ease}
+.pillBtn:active{transform:scale(.97)}
+.pillBtn:disabled{opacity:.45}
+body.light .pillBtn{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}
+.profileName{margin:8px 0 0}
+.profileChip{margin:2px 0 14px}
+
+/* ===== v1.2 professional SVG icons + age interfaces + smooth polish ===== */
+svg.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.sm{width:16px;height:16px;vertical-align:-3px}
+.ticon{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#5eead4;background:linear-gradient(145deg,rgba(45,212,191,.22),rgba(56,189,248,.10));border:1px solid rgba(45,212,191,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.tile:active{transform:scale(.97)}
+.tile .tlabel{line-height:1.2}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card,.tile{animation:fadeUp .34s ease both}
+.grid .tile:nth-child(2){animation-delay:.03s}.grid .tile:nth-child(3){animation-delay:.06s}.grid .tile:nth-child(4){animation-delay:.09s}
+.grid .tile:nth-child(5){animation-delay:.12s}.grid .tile:nth-child(6){animation-delay:.15s}
+.btn{transition:transform .15s ease,filter .15s ease}.btn:active{transform:scale(.98)}
+.bar i{transition:width .7s ease}
+.ring{animation:fadeUp .45s ease both;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.ringInner{background:#101a30;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+body.light .ringInner{background:#fff}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .16s ease}
+.nav button svg.ic{width:23px;height:23px}
+.row .ric{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#5eead4;background:rgba(45,212,191,.13);border:1px solid rgba(45,212,191,.28);margin-right:10px;vertical-align:middle}
+.back{display:inline-flex;align-items:center;gap:6px}.back svg.ic{width:18px;height:18px}
+.prof svg.ic{width:18px;height:18px}
+h2 .hic{color:#2dd4bf;margin-right:8px;vertical-align:-4px}
+@media (prefers-reduced-motion:reduce){.card,.tile,.ring{animation:none}.tile,.btn{transition:none}}
+
+/* Class 6-10: professional dark dashboard */
+body.age-senior{background:radial-gradient(900px 500px at 85% -10%,rgba(45,212,191,.14),transparent 60%),#05070d}
+body.age-senior .card{background:linear-gradient(165deg,#121a2b,#0b1120);border-color:#22304d;border-radius:18px}
+body.age-senior .tile{background:linear-gradient(165deg,#131d31,#0d1526);border-color:#24365a;border-radius:16px}
+body.age-senior h2{letter-spacing:.2px}
+
+/* Class 4-5: fresh green */
+body.age-mid{background:radial-gradient(800px 460px at 90% -10%,rgba(74,222,128,.25),transparent 60%),linear-gradient(180deg,#06392a,#04241b);color:#ecfdf5}
+body.age-mid .logo span{color:#4ade80}
+body.age-mid .card{background:linear-gradient(160deg,#0a4634,#073326);border-color:#1d7a55;border-radius:24px}
+body.age-mid .tile{background:linear-gradient(160deg,#0d513c,#083a2b);border-color:#22c55e66;border-radius:22px;color:#ecfdf5}
+body.age-mid .tile small,body.age-mid .muted{color:#a7f3d0}
+body.age-mid .ticon{color:#052e1b;background:linear-gradient(145deg,#86efac,#4ade80);border-color:#bbf7d0}
+body.age-mid .btn{background:#4ade80;color:#052e1b}
+body.age-mid .nav{background:#052e22;border-color:#166534}body.age-mid .nav button.on{color:#4ade80}
+body.age-mid .prof{background:#0a4634;border-color:#1d7a55}
+body.age-mid input,body.age-mid select,body.age-mid textarea{background:#062e22;border-color:#1d7a55}
+body.age-mid .ringInner{background:#073326}
+body.age-mid .row .ric{color:#052e1b;background:#86efac;border-color:#bbf7d0}
+
+/* Class 1-3: colourful fun cartoon interface */
+body.age-junior{background:radial-gradient(circle at 12% 8%,rgba(251,191,36,.55) 0 46px,transparent 47px),radial-gradient(circle at 92% 18%,rgba(56,189,248,.5) 0 54px,transparent 55px),radial-gradient(circle at 85% 88%,rgba(244,114,182,.45) 0 60px,transparent 61px),linear-gradient(180deg,#7c3aed,#db2777 58%,#f59e0b);color:#312e81;font-size:17px}
+body.age-junior .logo{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}body.age-junior .logo span{color:#fde68a}
+body.age-junior .card{background:#fffdf7;border:3px solid #fde68a;border-radius:30px;color:#312e81;box-shadow:0 12px 28px rgba(76,29,149,.30)}
+body.age-junior .tile{border:0;border-radius:26px;color:#fff;font-size:17px;padding:18px;box-shadow:0 9px 20px rgba(76,29,149,.28)}
+body.age-junior .tile small{color:rgba(255,255,255,.92);font-size:13px}
+body.age-junior .grid .tile:nth-child(6n+1){background:linear-gradient(145deg,#8b5cf6,#6d28d9)}
+body.age-junior .grid .tile:nth-child(6n+2){background:linear-gradient(145deg,#ec4899,#db2777)}
+body.age-junior .grid .tile:nth-child(6n+3){background:linear-gradient(145deg,#f59e0b,#ea580c)}
+body.age-junior .grid .tile:nth-child(6n+4){background:linear-gradient(145deg,#06b6d4,#0284c7)}
+body.age-junior .grid .tile:nth-child(6n+5){background:linear-gradient(145deg,#22c55e,#15803d)}
+body.age-junior .grid .tile:nth-child(6n+6){background:linear-gradient(145deg,#ef4444,#b91c1c)}
+body.age-junior .ticon{width:52px;height:52px;border-radius:50%;color:#7c2d12;background:#fff;border-color:#fff}
+body.age-junior .ticon svg.ic{width:28px;height:28px;stroke-width:2.1}
+body.age-junior .muted{color:#6d28d9}
+body.age-junior label{color:#5b21b6}
+body.age-junior input,body.age-junior select,body.age-junior textarea{background:#fff;border:2px solid #c4b5fd;color:#312e81;border-radius:16px}
+body.age-junior .btn{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border-radius:999px;padding:16px}
+body.age-junior .btn2{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+body.age-junior .nav{background:#fffdf7;border-top:3px solid #fde68a}
+body.age-junior .nav button{color:#7c3aed;font-size:13px}body.age-junior .nav button.on{color:#db2777}
+body.age-junior .nav button svg.ic{width:26px;height:26px;stroke-width:2.1}
+body.age-junior .prof{background:#fff;color:#5b21b6;border-color:#fde68a}
+body.age-junior .row{border-color:#ede9fe}
+body.age-junior .row .ric{color:#fff;background:linear-gradient(145deg,#8b5cf6,#ec4899);border-color:transparent;border-radius:50%}
+body.age-junior .ringInner{background:#fffdf7;color:#7c3aed}
+body.age-junior .cal div{background:#ede9fe;color:#5b21b6}
+body.age-junior .chip{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+body.age-junior .back{background:#fff;color:#6d28d9;border-color:#fde68a}
+body.age-junior .heroStars{letter-spacing:8px;color:#f59e0b;font-size:20px;margin:2px 0 6px}
+/* v1.16 attendance row: naam left, Present/Absent hamesha ek line mein right.
+   Lambay naam par naam wrap hota hai, button kabhi neeche nahi girte. */
+.attRow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #223258}
+.attRow:last-child{border-bottom:0}
+.attName{flex:1 1 auto;min-width:0;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.attBtns{display:flex;flex:none;flex-wrap:nowrap;gap:6px}
+.attBtn{flex:none;padding:9px 13px;border:1px solid transparent;border-radius:999px;font-weight:900;font-size:13px;line-height:1.1;opacity:.42;transition:opacity .15s ease,background .15s ease,color .15s ease}
+.attBtn:active{transform:scale(.97)}
+.attBtn.attP{background:#2dd4bf;color:#052e26}
+.attBtn.attA{background:#e11d48;color:#fff}
+.attBtn.on{opacity:1}
+body.light .attRow{border-color:#e2e8f0}
+/* v1.17: mark hotay hi bachcha upar wali list se hat kar neeche Marked mein
+   chala jata hai; wahan se dobara Present/Absent badal sakte hain. */
+.attAllDone{font-weight:900;color:#2dd4bf;padding:12px 0 4px}
+body.light .attAllDone{color:#0f766e}
+
+/* v1.22 theme dropdown: native white list kabhi na aaye. Asli select
+   chhupa rehta hai (value/draft/onchange waisa hi), upar theme wala
+   button aur neeche se khulne wali dark list aati hai. */
+select.ddHidden,input[type=file].picHidden{display:none!important}
+.ddBtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;border-radius:12px;border:1px solid #33497c;background:#0e1830;color:#fff;font-size:15px;margin:6px 0 12px;text-align:left;font-family:inherit}
+.ddBtn .ddVal{min-width:0;overflow-wrap:anywhere}
+.ddBtn .ddChev{color:#2dd4bf;font-weight:900;flex:none}
+body.light .ddBtn{background:#fff;border-color:#cbd5e1;color:#0f172a}
+body.age-mid .ddBtn{background:#062e22;border-color:#1d7a55;color:#ecfdf5}
+body.age-mid .ddBtn .ddChev{color:#4ade80}
+body.age-junior .ddBtn{background:#fff;border:2px solid #c4b5fd;color:#312e81;border-radius:16px}
+body.age-junior .ddBtn .ddChev{color:#db2777}
+.ddOverlay{position:fixed;inset:0;background:rgba(3,7,18,.72);display:flex;align-items:flex-end;justify-content:center;z-index:300}
+.ddSheet{background:linear-gradient(160deg,#16213a,#101a30);border:1px solid #33497c;border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:72vh;overflow:auto;padding:14px 14px 22px;box-shadow:0 -12px 40px rgba(0,0,0,.5);animation:fadeUp .22s ease both}
+.ddTitle{font-weight:900;font-size:16px;margin:2px 4px 8px;color:#eef2ff}
+.ddOpt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 12px;border:0;border-bottom:1px solid #223258;background:none;color:#eef2ff;font-size:15px;text-align:left;font-family:inherit}
+.ddOpt:last-child{border-bottom:0}
+.ddOpt.on{color:#5eead4;font-weight:900}
+.ddOpt .ddTick{color:#2dd4bf;font-weight:900;flex:none}
+.ddOpt:disabled{opacity:.38}
+body.light .ddSheet{background:#fff;border-color:#cbd5e1}
+body.light .ddTitle{color:#0f172a}
+body.light .ddOpt{color:#0f172a;border-color:#e2e8f0}
+body.light .ddOpt.on{color:#0f766e}
+body.age-mid .ddSheet{background:linear-gradient(160deg,#0a4634,#073326);border-color:#1d7a55}
+body.age-mid .ddTitle{color:#ecfdf5}
+body.age-mid .ddOpt{color:#ecfdf5;border-color:#1d7a55}
+body.age-mid .ddOpt.on{color:#86efac}
+body.age-junior .ddSheet{background:#fffdf7;border:3px solid #fde68a;border-bottom:0;border-radius:28px 28px 0 0}
+body.age-junior .ddTitle{color:#5b21b6}
+body.age-junior .ddOpt{color:#312e81;border-color:#ede9fe;font-size:16px}
+body.age-junior .ddOpt.on{color:#db2777}
+.picAddBtn{display:inline-block;margin:6px 0 12px}
+
+/* v1.34 splash: purani LSE maroon splash + Study Hub wali loading line */
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#4d0b16,#8c1d2f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .35s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .splash-bar{margin-top:28px;width:168px;height:3px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+#splash .splash-bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c9a24b,#fff);animation:splashBar 1.9s cubic-bezier(.4,0,.2,1) .15s forwards}
+@keyframes splashBar{to{width:100%}}
+#splash .logo{width:96px;height:96px;border-radius:26px;background:#fff;color:#6d1220;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;letter-spacing:1px;border-bottom:6px solid #c9a24b}
+#splash h1{margin:18px 0 4px;font-size:30px}#splash p{margin:0;opacity:.85}
+
+
+/* v1.35 pull-to-refresh: top par neeche kheenchne se poori app refresh.
+   Indicator upar se aata hai, spinner ghoomta hai, cloud se fresh data
+   load hokar screen dobara render hoti hai. Scroll ke beech mein
+   kheenchne se kuch nahi hota, sirf top par kaam karta hai. */
+html,body{overscroll-behavior-y:none}
+#ptr{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-70px);z-index:40;display:flex;align-items:center;gap:9px;background:#16213a;border:1px solid #33497c;color:#eef2ff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;opacity:0}
+#ptr .ptrSpin{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(45,212,191,.25);border-top-color:#2dd4bf;flex:none}
+#ptr.spinning .ptrSpin{animation:ptrSpin .7s linear infinite}
+@keyframes ptrSpin{to{transform:rotate(360deg)}}
+body.light #ptr{background:#fff;border-color:#cbd5e1;color:#0f172a}
+body.age-junior #ptr{background:#fffdf7;border:2px solid #fde68a;color:#5b21b6}
+body.age-mid #ptr{background:#0a4634;border-color:#1d7a55;color:#ecfdf5}
+/* v1.49 offline banner: internet band ho to neeche saaf message,
+   wapas aate hi khud hat jata hai. Screen ka content block nahi karta. */
+#offlineBar{position:fixed;left:12px;right:12px;bottom:86px;z-index:45;display:none;align-items:center;gap:9px;background:#7f1d1d;border:1px solid #fca5a5;color:#fff;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#offlineBar.show{display:flex}
+#offlineBar .dot{width:9px;height:9px;border-radius:50%;background:#fca5a5;flex:none}
+
+/* v1.50 Study Hub style settings: grouped ACCOUNT / PREFERENCES,
+   dark navy card, red rounded-square icons, label + value/chevron/toggle */
+.setHead{display:flex;align-items:center;gap:14px}
+.setHead .bigpic{width:64px;height:64px;margin:0;font-size:28px;flex:none}
+.setGroup{font-size:13px;font-weight:900;letter-spacing:1.6px;color:#9fb0d0;margin:18px 4px 8px}
+.setCard{background:linear-gradient(160deg,#141f3a,#0e1730);border:1px solid #26365e;border-radius:22px;padding:6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+.setRow{display:flex;align-items:center;gap:14px;width:100%;padding:13px 2px;border:0;border-bottom:1px solid #223258;background:none;color:inherit;font:inherit;text-align:left}
+.setRow:last-child{border-bottom:0}
+.setIcon{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#f43f5e,#e11d48);box-shadow:0 6px 14px rgba(225,29,72,.35)}
+.setIcon svg.ic{width:23px;height:23px}
+.setLabel{flex:1;min-width:0;font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.setLabel small{display:block;color:#9fb0d0;font-weight:600;font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.setVal{color:#9fb0d0;font-weight:700;font-size:14px;flex:none;max-width:42%;text-align:right;overflow-wrap:anywhere}
+.setChev{color:#9fb0d0;font-weight:900;font-size:20px;flex:none}
+.setPill{flex:none;padding:9px 16px;border-radius:999px;border:1px solid #33497c;background:#1e2c4d;color:#fff;font-weight:800;font-size:13.5px}
+.switch{flex:none;width:54px;height:31px;border-radius:999px;background:#334155;position:relative;transition:background .18s ease}
+.switch i{position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:left .18s ease}
+.switch.on{background:#e11d48}.switch.on i{left:26px}
+body.light .setGroup{color:#64748b}
+body.light .setCard{background:#fff;border-color:#cbd5e1}
+body.light .setRow{border-color:#e2e8f0}
+body.light .setLabel small,body.light .setVal,body.light .setChev{color:#64748b}
+body.light .setPill{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}
+body.age-mid .setCard{background:linear-gradient(160deg,#0a4634,#073326);border-color:#1d7a55}
+body.age-mid .setRow{border-color:#1d7a55}
+body.age-junior .setCard{background:#fffdf7;border:3px solid #fde68a}
+body.age-junior .setRow{border-color:#ede9fe}
+body.age-junior .setGroup{color:#fff}
+/* v1.51 App safety & privacy page, App Settings style cards */
+.safeTitle{font-size:30px;line-height:1.15;margin:4px 2px 14px}
+.safeTitle span{color:#fb7185}
+.safeCard{background:linear-gradient(160deg,#141f3a,#0e1730);border:1px solid #26365e;border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 8px 24px rgba(0,0,0,.30);line-height:1.55;font-size:15.5px}
+.safeCard h3{font-size:13px;letter-spacing:1.4px;color:#9fb0d0;margin:0 0 10px}
+.safeCard p{margin:0 0 10px}.safeCard p:last-child{margin-bottom:0}
+.safeBtn{width:100%;padding:15px;border:0;border-radius:999px;background:#475569;color:#fff;font:inherit;font-weight:900;font-size:16px;margin-top:6px}
+body.light .safeCard{background:#fff;border-color:#cbd5e1}body.light .safeCard h3{color:#64748b}
+body.age-mid .safeCard{background:linear-gradient(160deg,#0a4634,#073326);border-color:#1d7a55}
+body.age-junior .safeCard{background:#fffdf7;border:3px solid #fde68a}
+
+/* v1.55 Owner interface 1: maroon + gold, cream cards. Bilal: woh label kahin nahi dikhna chahiye.
+   Owner sirf dekhta hai: analysis, aaj ki attendance, complaints,
+   notices. Diary/homework/attendance lagana/leave approve/delete
+   owner ke paas nahi hai. Do not re-add. */
+body.owner{background:linear-gradient(180deg,#f7ead9,#fbf6ee 340px);color:#3d0a14}
+body.owner .logo{color:#6d0f1f}body.owner .logo span{color:#b8860b}
+body.owner .card{background:#fffdf8;border:1px solid #ecd9bd;color:#3d0a14;box-shadow:0 10px 26px rgba(109,15,31,.10)}
+body.owner .muted{color:#8a6d5c}body.owner label{color:#6d0f1f}
+body.owner .tile{background:#fffdf8;border:1px solid #ecd9bd;color:#3d0a14;box-shadow:0 8px 20px rgba(109,15,31,.08)}
+body.owner .tile small{color:#8a6d5c}
+body.owner .ticon{color:#fff;background:linear-gradient(145deg,#8f1226,#5c0a18);border-color:#d4af37}
+body.owner .row{border-color:#f0e0c8}body.owner .row .ric{color:#8f1226;background:#fbeed3;border-color:#ecd9bd}
+body.owner .btn{background:linear-gradient(90deg,#8f1226,#6d0f1f);color:#fff}
+body.owner .btn2{background:#fbeed3;color:#6d0f1f;border-color:#ecd9bd}
+body.owner .chip{background:#fbeed3;color:#8f1226;border-color:#e3c98f}
+body.owner .chip.gold{background:#6d0f1f;color:#f3d27a;border-color:#d4af37}
+body.owner .chip.red{background:#fde8e8;color:#9f1239;border-color:#f3b8c6}
+body.owner .prof{background:#fffdf8;border-color:#ecd9bd;color:#6d0f1f}
+body.owner .avatar{background:linear-gradient(145deg,#8f1226,#5c0a18);color:#f3d27a}
+body.owner .nav{background:#fffaf1;border-top:1px solid #ecd9bd}
+body.owner .nav button{color:#8a6d5c}body.owner .nav button.on{color:#8f1226}
+body.owner .back{background:#fffdf8;color:#6d0f1f;border-color:#ecd9bd}
+body.owner input,body.owner select,body.owner textarea{background:#fff;border-color:#e3c98f;color:#3d0a14}
+body.owner .bar{background:#f0e0c8}body.owner .bar i{background:linear-gradient(90deg,#b8860b,#d4af37)}
+body.owner .cal div{background:#fbeed3;color:#6d0f1f}body.owner .cal .p{background:#dcfce7;color:#166534}body.owner .cal .a{background:#fde8e8;color:#9f1239}
+body.owner .setCard,body.owner .safeCard{background:#fffdf8;border-color:#ecd9bd;color:#3d0a14}
+body.owner .setRow{border-color:#f0e0c8}body.owner .setGroup{color:#8a6d5c}
+body.owner .setLabel small,body.owner .setVal,body.owner .setChev{color:#8a6d5c}
+body.owner .safeCard h3{color:#b8860b}
+body.owner table td,body.owner table th{border-color:#f0e0c8}
+.ownerHero{background:radial-gradient(420px 220px at 92% -10%,rgba(212,175,55,.35),transparent 60%),linear-gradient(150deg,#8f1226,#4a0712);border:1px solid #d4af37;border-radius:26px;padding:22px 18px;margin:4px 0 14px;color:#fff;box-shadow:0 16px 34px rgba(74,7,18,.35)}
+.ownerHero .oSalam{color:#f3d27a;font-style:italic;font-size:16px}
+.ownerHero h2{font-size:32px;margin:4px 0 8px;color:#fff}
+.ownerHero p{color:#f7e3c3;line-height:1.55;margin:10px 0 0;font-size:14px}
+.ownerPresent{background:radial-gradient(360px 200px at 95% 0%,rgba(212,175,55,.30),transparent 60%),linear-gradient(150deg,#8f1226,#4a0712);border:1px solid #d4af37;border-radius:24px;padding:18px;margin:12px 0;color:#fff;box-shadow:0 14px 30px rgba(74,7,18,.30)}
+.ownerPresent .big{font-size:40px;font-weight:900}.ownerPresent .muted{color:#f7e3c3}
+.ownerPresent .bar{background:rgba(255,255,255,.22)}
+.ownerStat{font-size:34px;font-weight:900;color:#6d0f1f;line-height:1.1}
+</style></head><body><div id="splash"><div class="logo">LSE</div><h1>LSE</h1><p>Learn &middot; Serve &middot; Excel</p><div class="splash-bar"><i></i></div></div><div id="ptr"><div class="ptrSpin"></div><span id="ptrText">Pull to refresh</span></div><div id="offlineBar" role="status"><span class="dot"></span><span>No internet connection. Showing saved data. New changes will sync when you are back online.</span></div><div class="wrap" id="app"></div>
+<script>setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.remove()},360)}},2600);</script>
+<script>
+var SUBJECTS=["English","Urdu","Mathematics","Science","Computer","Islamiyat","Pakistan Studies","Chemistry","Physics","Biology","Accounts","Geography","History"];
+var CITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Gujranwala","Sialkot","Hyderabad","Bahawalpur","Sargodha","Abbottabad","Mardan","Sukkur","Larkana","Sheikhupura","Jhang","Rahim Yar Khan","Gujrat","Kasur","Mingora","Nawabshah","Okara","Dera Ghazi Khan","Mirpur","Muzaffarabad","Gilgit","Skardu","Other / Custom city"];
+
+/* Professional drawn SVG line icons (no emoji icons) */
+var ICON_PATHS={
+home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/>',
+diary:'<path d="M12 6c-2-1.6-4.7-2-8-2v14c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V4c-3.3 0-6 .4-8 2z"/><path d="M12 6v14"/>',
+notices:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+more:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+homework:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9.5 14 2 2 3.5-4"/>',
+classes:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 3.7 1.9 4.2 4.8"/>',
+teachers:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/><path d="M9.5 12.5 12 15l2.5-2.5"/>',
+timetable:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M12 13v3l2 1.5"/>',
+datesheet:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.5"/>',
+events:'<path d="M5 21V4"/><path d="M5 5c4-2.2 7 2.2 14 0v9c-7 2.2-10-2.2-14 0"/>',
+leave:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/>',
+complaints:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
+trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3.2 4M16 5h3a3 3 0 0 1-3.2 4"/><path d="M12 13v4M8.5 21h7M10 17h4l.7 4H9.3z"/>',
+cake:'<path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 16c2 1.6 4-1.6 7 0s5-1.6 7 0"/><path d="M12 9V6"/><path d="M12 3.2c.9 1 .9 1.9 0 2.8-.9-.9-.9-1.8 0-2.8z"/>',
+result:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+attendance:'<circle cx="10" cy="8" r="3.4"/><path d="M4 20c.7-3.4 3-5.2 6-5.2 1.5 0 2.8.5 3.8 1.4"/><path d="m15.5 18 2 2 4-4.5"/>',
+punch:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+pin:'<path d="M9 4h6l-1 6 3.5 3.5a1 1 0 0 1-.7 1.5H7.2a1 1 0 0 1-.7-1.5L10 10z"/><path d="M12 15v6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+back:'<path d="M20 12H5"/><path d="m11 6-6 6 6 6"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 6.5"/>',
+upload:'<path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 20h16"/>',
+share:'<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/>',
+star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/>',
+edit:'<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/>',
+image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/>',
+layers:'<path d="m12 3.5 9 4.5-9 4.5-9-4.5z"/><path d="m4.5 12.5 7.5 3.7 7.5-3.7"/><path d="m4.5 16.5 7.5 3.7 7.5-3.7"/>',
+cloud:'<path d="M7 18.5h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 12 3.8 3.8 0 0 0 7 18.5z"/>',
+book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 18V4.5"/><path d="M9 7.5h6"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/>',
+theme:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>',
+vibrate:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8v8M19.5 8v8M2 10v4M22 10v4"/>',
+shield:'<path d="M12 3l7 2.5v5c0 4.8-3 8.4-7 10.5C8 18.9 5 15.3 5 10.5v-5z"/><path d="m9 11.5 2 2 4-4.5"/>',
+settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'
+};
+function icon(name,cls){return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICON_PATHS[name]||ICON_PATHS.more)+'</svg>'}
+function iconFor(screenName,label){var l=String(label||"").toLowerCase();
+ if(l.indexOf("timetable")>=0)return "timetable";
+ if(l.indexOf("date sheet")>=0)return "datesheet";
+ if(l.indexOf("result")>=0)return "result";
+ if(l.indexOf("analysis")>=0)return "result";
+ if(l.indexOf("attendance")>=0)return "attendance";
+ if(l.indexOf("teacher")>=0)return "teachers";
+ if(l.indexOf("class")>=0)return "classes";
+ if(l.indexOf("leave")>=0)return "leave";
+ if(l.indexOf("event")>=0)return "events";
+ if(l.indexOf("complaint")>=0)return "complaints";
+ if(l.indexOf("search")>=0)return "search";
+ if(l.indexOf("top")>=0)return "trophy";
+ if(l.indexOf("birthday")>=0)return "cake";
+ if(l.indexOf("punch")>=0||l.indexOf("school time")>=0||l.indexOf("time")>=0)return "punch";
+ if(l.indexOf("homework")>=0)return "homework";
+ if(l.indexOf("diary")>=0)return "diary";
+ if(l.indexOf("notice")>=0)return "notices";
+ if(l.indexOf("app settings")>=0)return "settings";
+ if(l.indexOf("home")>=0)return "home";
+ return ICON_PATHS[screenName]?screenName:"more"}
+function ageClass(){if(!me||me.role!=="Student")return "";var c=+me.cls||0;
+ return c>=1&&c<=3?"age-junior":c<=5?"age-mid":"age-senior"}
+function $(s){return document.querySelector(s)}function safeImg(v){return (typeof v==="string"&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v))?v:""}function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function localDay(ts){var d=ts==null?new Date():new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}function today(){return localDay()}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function toast(m){var old=document.querySelectorAll(".toast");for(var i=0;i<old.length;i++)old[i].remove();var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add("show")});setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove()},320)},2800)}
+var DB={users:[],profiles:{},diary:[],notices:[],attendance:{},punch:{},pictures:{},results:{},complaints:[],homework:[],leaves:[],events:[],tt:{},deleted:{},schoolTime:{start:"08:00",end:"14:00",updatedAt:0},savedYears:{}};
+var me=null,screen="login",arg=null,calMonth=today().slice(0,7),theme=localStorage.getItem("pro_theme")||"dark";document.body.className=theme==="light"?"light":"";
+function toggleTheme(){theme=theme==="light"?"dark":"light";localStorage.setItem("pro_theme",theme);render()}
+try{me=JSON.parse(localStorage.getItem("pro_me")||"null")}catch(e){}
+if(me)screen="home";
+/* v1.31 root cause fix: pehle account check sirf 45 sec wale full load
+   par tha, aur Android WebView mein app background se wapas aane par
+   visibilitychange aksar fire hi nahi hota aur timers ruk jate hain —
+   Panel se delete karke wapas aane par banda andar atka rehta tha.
+   Ab sirf accounts ki halki check har 12 sec hoti hai, app saamne
+   aane par native onResume foran check chalata hai (__proResume),
+   aur cloud reads no-store hain taake purani cached list na mile.
+   Offline / cloud error par logout NAHI hota. */
+var lastAcctCheckAt=0,acctChecking=false;
+window.__proResume=function(){checkAccount(true);fastNotifyCheck(true);if(Date.now()-lastLoadAt>10000)load()};
+function mergeArr(a,b){var m={};(a||[]).concat(b||[]).forEach(function(x){if(x&&x.id&&!(DB.deleted||{})[x.id]&&(!m[x.id]||(x.updatedAt||0)>=(m[x.id].updatedAt||0)))m[x.id]=x});return Object.keys(m).map(function(k){return m[k]})}
+function mergeHW(a,b){var m={};(a||[]).concat(b||[]).forEach(function(x){if(!x||!x.id||(DB.deleted||{})[x.id])return;var o=m[x.id];if(!o){m[x.id]=JSON.parse(JSON.stringify(x));return}
+ var base=(x.updatedAt||0)>=(o.updatedAt||0)?x:o,other=base===x?o:x,keep=JSON.parse(JSON.stringify(base));
+ keep.done={};keep.undone={};
+ [other,base].forEach(function(src){Object.keys(src.done||{}).forEach(function(u){var t=src.done[u]===true?1:+src.done[u]||1;if(!keep.done[u]||t>keep.done[u])keep.done[u]=t});
+  Object.keys(src.undone||{}).forEach(function(u){var t=+src.undone[u]||1;if(!keep.undone[u]||t>keep.undone[u])keep.undone[u]=t})});
+ Object.keys(keep.undone).forEach(function(u){if(keep.done[u]&&keep.undone[u]>=keep.done[u])delete keep.done[u]});
+ m[x.id]=keep});return Object.keys(m).map(function(k){return m[k]})}
+function hwDone(x,u){return !!(x.done||{})[u]}
+function hwToday(x){var t=today();return x.due===t||localDay(x.createdAt||0)===t}
+/* v1.40 diary se homework: jo diary student ke app par aaye, wohi
+   diary khud homework ban jati hai — ye homework karna hai. Har diary
+   ka ek hi homework banta hai (id diary se fixed hai, is liye har
+   phone par dobara nahi banta aur tick merge ho jata hai). Diary
+   24 ghante baad reset ho to us ka homework bhi hat jata hai
+   (cleanup mein). Student tick kare to tick waqt ke saath save hota
+   hai aur teacher Homework Check mein dekh sakta hai; tick ki phone
+   notification teacher ko NAHI aati. */
+function diaryHomeworkId(d){return "dhw_"+d.id}
+function ensureDiaryHomework(){var now=Date.now(),made=0;
+ (DB.diary||[]).forEach(function(d){if(!d||!d.id||now-(d.createdAt||0)>=864e5)return;
+  var id=diaryHomeworkId(d);
+  if((DB.deleted||{})[id])return;
+  if(DB.homework.some(function(x){return x.id===id||x.diaryId===d.id}))return;
+  DB.homework.push({id:id,diaryId:d.id,cls:+d.cls,subject:d.subject,
+   title:(d.text&&String(d.text).trim())?String(d.text).trim():"Complete today's "+d.subject+" diary work",
+   due:localDay(d.createdAt||now),
+   by:d.by||"Teacher",byUser:d.byUser||"",done:{},undone:{},
+   createdAt:d.createdAt||now,updatedAt:d.createdAt||now});made++});
+ return made}
+function fmtClock(ts){if(!ts||ts===true||+ts<864e5)return"";var d=new Date(+ts);
+ var h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+ return ((h+11)%12+1)+":"+m+" "+(h<12?"AM":"PM")}
+function hwName(u){var x=userByName(u);return x?(prof(u).name||x.name):u}
+function hwSeenKey(){return "pro_hw_seen_"+(me?me.username:"")}
+function hwSeen(){try{return JSON.parse(localStorage.getItem(hwSeenKey())||"{}")}catch(e){return{}}}
+function hwNewTicks(){if(!me||me.role!=="Teacher")return[];var seen=hwSeen(),out=[];
+ DB.homework.forEach(function(x){Object.keys(x.done||{}).forEach(function(u){var t=x.done[u]===true?1:+x.done[u]||1,key=x.id+"|"+u;
+  if(!seen[key]||seen[key]<t)out.push({hw:x,user:u,at:t,key:key})})});
+ return out.sort(function(a,b){return b.at-a.at})}
+function hwMarkSeen(){if(!me||me.role!=="Teacher")return;var seen=hwSeen();
+ DB.homework.forEach(function(x){Object.keys(x.done||{}).forEach(function(u){seen[x.id+"|"+u]=x.done[u]===true?1:+x.done[u]||1})});
+ try{localStorage.setItem(hwSeenKey(),JSON.stringify(seen))}catch(e){}}
+/* v1.19: principal school ka time set karti hai (start/end), jab chahe
+   kabhi bhi change kar sakti hai — koi lock nahi. School Time sirf More
+   mein chhota sa option hai, principal home sirf School Summary rehta hai.
+   Teacher app khole to upar saamne chhota sa punch reminder aata hai:
+   school start ke baad punch in na kiya ho to "Punch in", school khatam
+   ke baad punch out na kiya ho to "Punch out". Punch kar le to hat jata
+   hai. Ye sirf app ke andar hai — punch ki phone notification nahi
+   aati (v1.36 notification rule neeche noticeNotify ke paas hai). */
+function schoolTime(){var t=DB.schoolTime||{};return{start:/^\d{2}:\d{2}$/.test(t.start||"")?t.start:"08:00",end:/^\d{2}:\d{2}$/.test(t.end||"")?t.end:"14:00"}}
+function fmtTime(t){var h=+String(t).slice(0,2),m=String(t).slice(3,5);return ((h+11)%12+1)+":"+m+" "+(h<12?"AM":"PM")}
+function nowMins(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function timeMins(t){return (+String(t).slice(0,2))*60+(+String(t).slice(3,5))}
+function punchReminder(){if(!me||me.role!=="Teacher"||screen==="login"||screen==="gate")return "";
+ var st=schoolTime(),rec=(DB.punch[me.username]||{})[today()]||{},now=nowMins(),kind=null;
+ if(!rec.in&&now>=timeMins(st.start))kind="in";
+ else if(rec.in&&!rec.out&&now>=timeMins(st.end))kind="out";
+ if(!kind)return "";
+ var label=kind==="in"?"Punch in":"Punch out",note=kind==="in"?"School starts "+fmtTime(st.start):"School ends "+fmtTime(st.end);
+ return '<div class="row" style="padding:10px 14px;margin-bottom:10px;border:1px solid #f59e0b;border-radius:14px"><span><b>'+label+'</b> <span class="muted">\u00b7 '+note+'</span></span><button class="btn small" style="width:auto" onclick="punch(\''+kind+'\')">'+label+'</button></div>'}
+/* v1.20: rozana school start time par teacher ko upar do message aate
+   hain: "Punch in" (punchReminder) aur "Attendance pending" (ye wala).
+   Punch in kar le to pehla hat jata hai, poori attendance laga de to
+   dusra hat jata hai. Agle din date badalne par dono dobara aate hain.
+   Attendance screen par ye nahi dikhta, wahan teacher pehle se hai. */
+function attendanceReminder(){if(!me||me.role!=="Teacher"||screen==="login"||screen==="gate"||screen==="attendance")return "";
+ if(nowMins()<timeMins(schoolTime().start))return "";
+ var pend=attPending(),cls=attPendingClass();if(!pend||!cls)return "";
+ return '<div class="row" style="cursor:pointer;padding:10px 14px;margin-bottom:10px;border:1px solid #f59e0b;border-radius:14px" onclick="go(\'attendance\','+cls+')"><span><b>Attendance pending</b> <span class="muted">\u00b7 '+pend+' left today</span></span><b>\u203a</b></div>'}
+function vSchoolTime(){if(me.role!=="Principal")return '<div class="card"><h2>School Time</h2><p class="muted">Only the principal can set school time.</p></div>';
+ var st=schoolTime();
+ return '<div class="card"><h2>School Time</h2><p class="muted">Set the school start and end time. Teachers see a small punch reminder in the app: punch in after school starts, and punch out after school ends.</p>'
+ +'<label>School starts</label><input type="time" id="st_start" value="'+st.start+'">'
+ +'<label>School ends</label><input type="time" id="st_end" value="'+st.end+'">'
+ +'<button class="btn" onclick="saveSchoolTime()">Save school time</button>'
+ +'<p class="muted">Now saved: '+fmtTime(st.start)+' to '+fmtTime(st.end)+'</p></div>'}
+function saveSchoolTime(){if(!me||me.role!=="Principal")return;
+ var a=$("#st_start").value,b=$("#st_end").value;
+ if(!/^\d{2}:\d{2}$/.test(a)||!/^\d{2}:\d{2}$/.test(b)){toast("Choose start and end time");return}
+ if(timeMins(b)<=timeMins(a)){toast("End time must be after start time");return}
+ DB.schoolTime={start:a,end:b,updatedAt:Date.now(),by:me.username};save().then(function(ok){toast(ok?"School time saved":"School time could not save. Check internet and save again.")})}
+/* v1.36 phone notification: notice ke ilawa principal ko leave
+   approval aur teacher complaint par, aur student ko apni class ki
+   nayi diary par bhi notification aati hai. Homework/punch ki phone
+   notification ab bhi nahi hai; student ka in-app homework banner
+   waisa hi hai. Apni bheji hui cheez par khud ko notification nahi
+   aati aur ek cheez ki notification dobara nahi aati (seen list).
+   Push server nahi hai, is liye notification app khulne ya sync
+   par aati hai, band app mein foran nahi. v1.37 mein halki
+   notification check har 12 second chalti hai (neeche dekho). */
+function hwNotify(){return}
+function noticeForMe(n){return !!me&&n.byUser!==me.username&&(me.role!=="Student"||!n.cls||n.cls==me.cls)}
+function phoneNotify(title,body){if(vibrationOn()&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+ if(window.Android&&Android.requestNoticePermission)try{Android.requestNoticePermission()}catch(e){}
+ if(window.Android&&Android.notifyNotice)try{Android.notifyNotice(title,body)}catch(e){}}
+/* Seen-list wali notification: pehli dafa purani (24 ghante se purani)
+   cheezein chup chaap seen ho jati hain taake purana data ek saath
+   notification na bhej de; taaza cheez ki ek notification aati hai,
+   phir wahi cheez dobara notification nahi bhejti. */
+function seenNotify(kind,list,title,bodyOf,seedSilent){if(!me)return;var key="pro_"+kind+"_seen_"+me.username,raw=null;
+ try{raw=localStorage.getItem(key)}catch(e){}
+ var fresh;
+ if(raw==null){var cutoff=Date.now()-864e5;fresh=seedSilent?[]:list.filter(function(x){return (x.createdAt||0)>=cutoff})}
+ else{var seen=[];try{seen=JSON.parse(raw||"[]")}catch(e){seen=[]}
+  fresh=list.filter(function(x){return seen.indexOf(x.id)<0})}
+ fresh=fresh.sort(function(a,b){return b.createdAt-a.createdAt});
+ try{localStorage.setItem(key,JSON.stringify(list.map(function(x){return x.id})))}catch(e){}
+ if(!fresh.length)return;
+ phoneNotify(title,bodyOf(fresh[0])+(fresh.length>1?" \u00b7 "+(fresh.length-1)+" more":""))}
+function noticeNotify(){if(!me)return;
+ seenNotify("notice",DB.notices.filter(noticeForMe),"New notice",function(n){return n.title},true);
+ if(me.role==="Principal"){
+  seenNotify("leave",DB.leaves.filter(function(l){return l.status==="Pending"&&l.byUser!==me.username}),
+   "Leave approval",function(l){return (l.name||l.byUser)+" applied for leave ("+l.from+" to "+l.to+")"});
+  seenNotify("complaint",DB.complaints.filter(function(c){var u=userByName(c.byUser);return c.byUser!==me.username&&u&&u.role==="Teacher"}),
+   "New complaint",function(c){return (c.by||c.byUser)+" sent a complaint"})}
+ if(isOwner()){seenNotify("complaint",DB.complaints.filter(function(c){return c.byUser!==me.username}),"New complaint",function(c){return (c.by||c.byUser)+" sent a complaint"})}
+ if(me.role==="Student"){
+  seenNotify("diary",DB.diary.filter(function(d){return d.cls==me.cls&&d.byUser!==me.username}),
+   "New diary",function(d){return (d.by||"Teacher")+" sent today's "+d.subject+" diary for Class "+d.cls})}}
+/* v1.37 notification fast: pehle notification sirf 45 second wale
+   full sync par aati thi, is liye diary/leave/complaint/notice
+   principal aur student ke paas bohoot der se pohanchti thi. Ab
+   12 second wale account check ke saath halki notification check
+   bhi chalti hai: cloud se sirf diary/notices/complaints/leaves
+   (aur deleted tombstones) mangwati hai, poora data/pictures nahi,
+   merge karke noticeNotify chala deti hai. Full sync 45 second par
+   waisa hi hai. App saamne aane par (__proResume/visibilitychange)
+   foran check hoti hai. Seen list ki wajah se notification repeat
+   nahi hoti aur apni bheji cheez par khud ko nahi aati. Push
+   server nahi hai, is liye band app mein foran nahi aayegi; app
+   khuli ya background mein ho to takreeban 12 second mein aa
+   jayegi. Screen render nahi hoti taake typing/attendance disturb
+   na ho; naya data full sync ya pull-to-refresh par dikh jata hai. */
+var lastNotifyCheckAt=0,notifyChecking=false;
+function hwPending(){if(!me||me.role!=="Student")return[];
+ ensureDiaryHomework();
+ return DB.homework.filter(function(x){return x.cls==me.cls&&!hwDone(x,me.username)&&(x.diaryId?DB.diary.some(function(d){return d.id===x.diaryId}):hwToday(x))})
+  .sort(function(a,b){return (hwToday(b)?1:0)-(hwToday(a)?1:0)||(a.due<b.due?-1:1)})}
+function hwBanner(){if(me&&me.role==="Student"){var pd=hwPending();
+  if(!pd.length||screen==="homework"||screen==="diary")return"";
+  return '<div class="card" style="border:1px solid #f59e0b"><h3>'+icon("homework","hic")+"Today's homework ("+pd.length+" left)</h3>"
+  +pd.slice(0,5).map(function(x){return '<div class="row"><span><b>'+esc(x.subject)+'</b><div class="muted">'+esc(x.title)+' · Due '+esc(x.due)+'</div></span><span class="chip gold">To do</span></div>'}).join("")
+  +(pd.length>5?'<p class="muted">and '+(pd.length-5)+' more</p>':"")
+  +'<button class="btn" onclick="go(\'homework\')">Open homework</button></div>'}
+ /* v1.21: teacher aur principal ke paas Homework ka koi option nahi,
+    wo homework dekh nahi sakte. Homework sirf student ke paas hai:
+    banner, bottom nav aur tick waisa hi hai. */
+ return ""}
+function hwTodayStats(){var list=DB.homework.filter(hwToday),done=0,total=0;
+ list.forEach(function(x){var st=studentsOf(x.cls);total+=st.length;done+=st.filter(function(s2){return hwDone(x,s2.username)}).length});
+ return{list:list,done:done,total:total}}
+function attPending(){if(!me||me.role!=="Teacher")return 0;var n=0;
+ teacherClasses().forEach(function(cls){var rec=DB.attendance[today()+"|"+cls]||{};
+  n+=DB.users.filter(function(u){return u.role==="Student"&&u.cls==cls&&rec[u.username]!=="P"&&rec[u.username]!=="A"}).length});return n}
+function attPendingClass(){var cs=teacherClasses();for(var i=0;i<cs.length;i++){var rec=DB.attendance[today()+"|"+cs[i]]||{};
+ if(DB.users.some(function(u){return u.role==="Student"&&u.cls==cs[i]&&rec[u.username]!=="P"&&rec[u.username]!=="A"}))return cs[i]}return cs[0]||null}
+var lastLoadAt=0;
+function cleanup(){var now=Date.now();DB.deleted=DB.deleted||{};Object.keys(DB.deleted).forEach(function(id){if(now-DB.deleted[id]>60*864e5)delete DB.deleted[id]});["diary","notices","complaints","leaves","events","homework"].forEach(function(k){DB[k]=(DB[k]||[]).filter(function(x){return !DB.deleted[x.id]})});
+ DB.diary=DB.diary.filter(function(x){return now-(x.createdAt||0)<864e5});
+ /* v1.40: diary reset/delete ho jaye to us se bana homework bhi hat
+    jaye, agle din purana homework na atka rahe. */
+ /* v1.41: diary homework ka record 8 din rehta hai taake principal
+    ki weekly report mein poore haftay ka homework gin sakein. Student
+    ko purana homework nazar nahi aata (hwPending sirf zinda diary
+    wala dikhata hai), teacher check bhi sirf aaj ka hai. */
+ DB.homework=DB.homework.filter(function(x){return !x.diaryId||DB.diary.some(function(d){return d.id===x.diaryId})||now-(x.createdAt||0)<8*864e5});
+ DB.notices=DB.notices.filter(function(x){return now-(x.createdAt||0)<30*864e5});
+ Object.keys(DB.results||{}).forEach(function(k){var r=DB.results[k];if(r&&r.img&&(DB.deleted["resultpic:"+k]||0)>(r.imgAt||0)){r.img=null;r.imgDeletedAt=DB.deleted["resultpic:"+k]}});
+ Object.keys(DB.pictures).forEach(function(k){var p=DB.pictures[k];if(!p)return;
+  if((DB.deleted["picture:"+k]||0)>=(p.updatedAt||0)){delete DB.pictures[k];return}
+  if(p.expiresAt&&now>p.expiresAt)delete p.img});}
+function userByName(u){return DB.users.filter(function(x){return x.username===u})[0]}
+function prof(u){return DB.profiles[u]||{}}
+/* v1.15 teacher class lock: pehli dafa login par teacher apni class choose
+   karta hai, wo hamesha ke liye save ho jati hai aur dobara change nahi
+   hoti. My Classes mein sirf wahi ek class aati hai. */
+function lockedClass(u){var usr=userByName(u);var c=+(usr?usr.classTeacher:prof(u).classTeacher);return c>=1&&c<=10?c:null}
+/* v1.23: teacher jitne chahe subject aur jin classes ko parhata hai wo
+   sab multiple choose kar sakta hai. Purana ek subject wala data bhi
+   waisa hi chalta hai (subject = pehla subject, peeche ki apps ke liye). */
+function profSubjects(pr,fallback){var list=[];
+ if(pr&&Array.isArray(pr.subjects))list=pr.subjects.slice();
+ else if(pr&&pr.subject)list=String(pr.subject).split(",");
+ else if(fallback)list=[fallback];
+ return list.map(function(x){return canonSubject(x)}).filter(function(x,i,a){return x&&a.indexOf(x)===i})}
+function canonSubject(x){var t=String(x||"").trim().toLowerCase().replace(/\s+/g," ");
+ for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].toLowerCase()===t)return SUBJECTS[i];return null}
+function profClasses(pr){var list=(pr&&Array.isArray(pr.teachClasses))?pr.teachClasses:[];
+ list=list.map(function(c){return +c}).filter(function(c,i,a){return c>=1&&c<=10&&a.indexOf(c)===i});
+ return list.sort(function(a,b){return a-b})}
+function subjectsText(pr,fallback){return profSubjects(pr,fallback).join(", ")}
+function classesText(pr){return profClasses(pr).map(function(c){return "Class "+c}).join(", ")}
+function myClass(){return me&&me.role==="Teacher"?lockedClass(me.username):null}
+function teacherClasses(){if(!me||me.role!=="Teacher")return[];var u=userByName(me.username);
+ var list=u?(u.teachClasses||[]).slice():(me.teachClasses||[]).slice();
+ var c=lockedClass(me.username);if(c)list.push(c);
+ return list.map(Number).filter(function(x,i,a){return x>=1&&x<=10&&a.indexOf(x)===i}).sort(function(a,b){return a-b})}
+function teachesCls(cls){return teacherClasses().indexOf(+cls)>=0}
+function syncTeacherClass(){if(!me||me.role!=="Teacher")return;var c=lockedClass(me.username);
+ if(c)me.cls=c;
+ /* v1.39: profile hi asal hai — purani saved me.subjects/teachClasses
+    (maslan pehle sab tick kiye hue) profile se exact overwrite ho
+    jati hain, taake diary filter purani wide list se na chale. */
+ var pr=prof(me.username),usr=userByName(me.username);
+ if(usr){me.teachClasses=(usr.teachClasses||[]).slice();me.classTeacher=usr.classTeacher||null;
+  if(!me.classTeacher&&me.cls&&me.teachClasses.indexOf(+me.cls)<0)me.cls=me.teachClasses[0]||null}
+ if(pr.done){var subs=profSubjects(pr,(usr||{}).subject);
+  me.subjects=subs;if(subs.length)me.subject=subs[0]}}
+/* v1.25 diary restriction: teacher sirf jin classes ko parhata hai
+   (teachClasses + class teacher wali class) unhi ki diary bhej sakta
+   hai, aur subject bhi sirf us ke apne subjects mein se hoga. */
+function diaryClasses(){if(!me||me.role!=="Teacher")return[];
+ /* v1.39: sirf profile ki classes + class-teacher wali class.
+    Purani saved me.teachClasses nahi milti — wahi wide list dusri
+    classes ki diary le aati thi. Profile khaali ho to sirf apni
+    class, warna khaali (saari diary kabhi nahi). */
+ var list=teacherClasses().slice();
+ var locked=lockedClass(me.username);if(locked&&list.indexOf(locked)<0)list.push(locked);
+ if(!list.length&&+me.cls>=1&&+me.cls<=10)list.push(+me.cls);
+ return list.sort(function(a,b){return a-b})}
+function diarySubjects(){if(!me||me.role!=="Teacher")return[];
+ /* v1.38: profile hi asal subjects hai. Purani saved me.subjects ko
+    milaane se dusre subjects ki diary bhi aa jati thi. Profile mein
+    subjects na hon tab hi account wala subject lo. */
+ var list=profSubjects(prof(me.username));
+ if(!list.length)list=profSubjects(null,(userByName(me.username)||{}).subject||me.subject);
+ return list}
+function isOwner(){return !!me&&me.role==="Owner"}
+function isBoss(){return !!me&&(me.role==="Principal"||me.role==="Owner")}
+function myName(){var p=prof(me.username);return p.name||me.name||me.username}
+function picHtml(u,cls){var p=prof(u);if(p.pic)return '<img class="'+(cls||"avatar")+'" src="'+safeImg(p.pic)+'"">';var uo=userByName(u),n=(p.name||(uo&&uo.name)||u||"?");return '<div class="'+(cls||"avatar")+'">'+esc(n.slice(0,1).toUpperCase())+'</div>'}
+function personRow(u,screen){var p=prof(u.username);return '<div class="row" onclick="go(\''+screen+'\',\''+u.username+'\')"><span style="display:flex;align-items:center;gap:12px">'+picHtml(u.username)+'<b>'+esc(p.name||u.name)+'</b></span><b>›</b></div>'}
+function topBar(){return '<div class="top"><div class="logo">LSE</div><span style="display:flex;gap:6px;align-items:center"><button class="prof" onclick="toggleTheme()">'+icon(theme==="light"?"moon":"sun")+(theme==="light"?"Dark":"Light")+'</button>'+(me?'<button class="prof profAvatar" aria-label="Profile" onclick="go(\'profile\')">'+picHtml(me.username)+'</button>':'')+'</span></div>'}
+function nav(){if(!me||screen==="login"||screen==="gate")return "";
+ var items=isBoss()?[["home","Home"],["notices","Notices"],["more","More"]]:me.role==="Teacher"?[["home","Home"],["diary","Diary"],["notices","Notices"],["more","More"]]:[["home","Home"],["homework","Homework"],["notices","Notices"],["more","More"]];
+ return '<div class="nav">'+items.map(function(i){var bd=i[0]==="homework"&&me.role==="Student"&&hwPending().length?' ('+hwPending().length+')':'';
+ return '<button class="'+(screen===i[0]?"on":"")+'" onclick="go(\''+i[0]+'\')">'+icon(iconFor(i[0],i[1]))+'<span>'+i[1]+bd+'</span></button>'}).join("")+'</div>'}
+var hist=[];
+/* v1.26 scroll position: har history entry ke saath us screen ki scroll
+   jagah bhi yaad rakho. Home par neeche scroll karke koi cheez kholo,
+   Back aao to wahi neeche wali jagah mile, dobara upar na jaye. */
+function restoreScroll(y){y=y||0;window.scrollTo(0,y);
+ if(typeof requestAnimationFrame==="function")requestAnimationFrame(function(){window.scrollTo(0,y)})}
+function go(s,a){a=a||null;
+ /* v1.11 Back fix: jo screen pehle se khuli hai (maslan profile picture
+    dobara dabana) usay history mein dobara mat dalo, warna Back wahi
+    screen dobara kholta tha aur lagta tha Back ja hi nahi raha. */
+ if(s===screen&&String(a)===String(arg)){render();window.scrollTo(0,0);return}
+ var top=hist[hist.length-1];
+ if(!top||top[0]!==screen||String(top[1])!==String(arg))hist.push([screen,arg,window.scrollY||0]);
+ else top[2]=window.scrollY||0;
+ screen=s;arg=a;render();window.scrollTo(0,0)}
+window.__proBack=function(){
+ if(document.querySelector("#ddOverlay")){closeDD();return}
+ /* Back hamesha pichli alag screen par jaye; same screen, login aur
+    gate wali purani entries skip kar do. App kabhi band nahi hoti.
+    Wapas usi scroll jagah par jao jahan se gaye thay. */
+ while(hist.length){var h=hist.pop();
+  if(h[0]===screen&&String(h[1])===String(arg))continue;
+  if(me&&(h[0]==="login"||h[0]==="gate"))continue;
+  screen=h[0];arg=h[1];render();restoreScroll(h[2]);return}
+ if(me){screen="home";arg=null;render();window.scrollTo(0,0)}
+ else{screen="login";arg=null;render()}};
+function backBtn(){return screen!=="home"&&screen!=="login"&&screen!=="gate"?'<button class="back" onclick="window.__proBack()">'+icon("back")+'Back</button>':""}
+function readPic(file,cb){if(!file)return;var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){var max=900,sc=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement("canvas");
+ cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+ cb(cv.toDataURL("image/jpeg",.82))};img.src=url}
+function attTotals(studentId){var p=0,a=0;Object.keys(DB.attendance).forEach(function(k){var s=DB.attendance[k][studentId];if(s==="P")p++;if(s==="A")a++});return{p:p,a:a,pct:(p+a)?Math.round(p*100/(p+a)):null}}
+function calendarHtml(isPresent){var y=+calMonth.slice(0,4),m=+calMonth.slice(5,7),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),start=first.getDay(),h='<div class="cal">';
+ ["S","M","T","W","T","F","S"].forEach(function(d){h+='<div class="h">'+d+'</div>'});
+ for(var i=0;i<start;i++)h+='<div class="h"></div>';
+ for(var d=1;d<=days;d++){var ds=calMonth+"-"+String(d).padStart(2,"0"),st=isPresent(ds);h+='<div class="'+(st==="P"?"p":st==="A"?"a":"")+'">'+d+'</div>'}
+ var cy=new Date().getFullYear(),prevOk=calMonth>cy+"-01",nextOk=calMonth<cy+"-12";
+ return '<div class="row"><button class="btn btn2 small" '+(prevOk?'onclick="calMove(-1)"':'disabled style="opacity:.4"')+'>← Previous</button><b>'+calMonth+'</b><button class="btn btn2 small" '+(nextOk?'onclick="calMove(1)"':'disabled style="opacity:.4"')+'>Next →</button></div>'+h+'</div><p class="muted">Green = present, Red = absent. Calendar stays inside this year.</p>'}
+function calMove(n){var y=+calMonth.slice(0,4),m=+calMonth.slice(5,7)+n;if(m<1){m=12;y--}if(m>12){m=1;y++}calMonth=y+"-"+String(m).padStart(2,"0");render()}
+
+/* ===== v1.5 draft preservation: background sync re-render kabhi likha hua na mitaye =====
+   Har form field (login username/password samet) memory mein draft banta hai; render se pehle
+   capture, render ke baad restore — focus, cursor aur scroll bhi wapas. Password sirf memory
+   mein rehta hai, localStorage mein kabhi nahi, login/logout par saaf ho jata hai. */
+var draftStore={},pendingPics={},draftPurge=[],draftPurgeAll=false,renderedScreen=null,renderedArg=null;
+function draftKey(id){return screen+"|"+(arg==null?"":arg)+"|"+id}
+function captureDraft(){var ae=document.activeElement,d={focusId:"",sel:null,selEnd:null,scrollY:window.scrollY||0,screen:renderedScreen,arg:renderedArg};
+ document.querySelectorAll("#app input,#app select,#app textarea").forEach(function(el){
+  if(!el.id||el.type==="file")return;
+  draftStore[renderedScreen+"|"+(renderedArg==null?"":renderedArg)+"|"+el.id]=(el.type==="checkbox"||el.type==="radio")?{checked:!!el.checked}:{value:el.value};});
+ if(ae&&ae.id&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=="file"&&$("#app")&&$("#app").contains(ae)){
+  d.focusId=ae.id;try{d.sel=ae.selectionStart;d.selEnd=ae.selectionEnd}catch(e){}}
+ return d}
+function restoreDraft(d){
+ document.querySelectorAll("#app input,#app select,#app textarea").forEach(function(el){
+  if(!el.id||el.type==="file")return;var v=draftStore[draftKey(el.id)];if(!v)return;
+  if(el.type==="checkbox"||el.type==="radio")el.checked=!!v.checked;
+  else if(el.tagName==="SELECT"){var ok=false;for(var i=0;i<el.options.length;i++)if(el.options[i].value===String(v.value))ok=true;if(ok)el.value=v.value}
+  else if(el.value!==v.value)el.value=v.value;});
+ var rt=$("#report_text");if(rt&&rt.value)rt.style.display="block";
+ if(screen==="search"&&$("#q")&&$("#q").value)doSearch();
+ if(d&&d.screen===screen&&String(d.arg)===String(arg)){
+  if(d.focusId){var f=document.getElementById(d.focusId);
+   if(f&&f.tagName==="SELECT"&&document.getElementById("dd_"+d.focusId))f=document.getElementById("dd_"+d.focusId);
+   if(f){f.focus();if(d.sel!=null&&f.setSelectionRange){try{f.setSelectionRange(d.sel,d.selEnd==null?d.sel:d.selEnd)}catch(e){}}}}
+  if(d.scrollY)window.scrollTo(0,d.scrollY);}}
+function resetFields(map){Object.keys(map).forEach(function(id){var el=document.getElementById(id),v=map[id];
+  if(el){if(el.type==="checkbox"||el.type==="radio")el.checked=!!v;else el.value=v}
+  draftStore[draftKey(id)]=(el&&(el.type==="checkbox"||el.type==="radio"))?{checked:!!v}:{value:v};})}
+function clearDrafts(ids){Object.keys(draftStore).forEach(function(k){
+  if(!ids||ids.indexOf(k.split("|").pop())>=0)delete draftStore[k]});
+ if(ids)draftPurge=draftPurge.concat(ids);else draftPurgeAll=true}
+function picChosen(inp){if(!inp.files[0])return;readPic(inp.files[0],function(data){
+ pendingPics[inp.id]=data;var pb=document.getElementById("picbtn_"+inp.id);if(pb)pb.textContent="Picture selected \u2713";toast("Picture selected")})}
+
+/* ===== v1.22 theme dropdown + chhota picture button =====
+   Native select ki white list theme kharab karti thi. Asli select DOM
+   mein chhupa rehta hai taake .value, draft preservation aur inline
+   onchange bilkul waisay hi chalein; dikhai theme wala button deta hai
+   aur option app ke andar dark list se choose hota hai. */
+function ddLabel(sel){var o=sel.options[sel.selectedIndex];return o?o.text:""}
+function closeDD(){var o=document.querySelector("#ddOverlay");if(o)o.remove()}
+function openDD(sel){closeDD();
+ var lab=sel.previousElementSibling,title=(lab&&lab.tagName==="LABEL")?lab.textContent:"Choose";
+ var o=document.createElement("div");o.className="ddOverlay";o.id="ddOverlay";
+ var h='<div class="ddSheet"><div class="ddTitle">'+esc(title)+'</div>';
+ for(var i=0;i<sel.options.length;i++){var op=sel.options[i];
+  h+='<button type="button" class="ddOpt'+(i===sel.selectedIndex?" on":"")+'" data-i="'+i+'"'+(op.disabled?" disabled":"")+'><span>'+esc(op.text)+'</span>'+(i===sel.selectedIndex?'<span class="ddTick">✓</span>':"")+'</button>'}
+ o.innerHTML=h+'</div>';
+ o.addEventListener("click",function(e){if(e.target===o)closeDD()});
+ o.querySelectorAll(".ddOpt").forEach(function(b){b.addEventListener("click",function(){
+  sel.selectedIndex=+b.dataset.i;closeDD();
+  sel.dispatchEvent(new Event("change",{bubbles:true}));if(sel._ddSync)sel._ddSync()})});
+ document.body.appendChild(o);
+ var on=o.querySelector(".ddOpt.on");if(on)on.scrollIntoView({block:"center"})}
+function enhanceSelects(){document.querySelectorAll("#app select").forEach(function(sel){
+  if(sel.dataset.dd)return;sel.dataset.dd="1";sel.classList.add("ddHidden");
+  var b=document.createElement("button");b.type="button";b.className="ddBtn";
+  if(sel.id)b.id="dd_"+sel.id;
+  b.innerHTML='<span class="ddVal"></span><span class="ddChev">▾</span>';
+  sel.parentNode.insertBefore(b,sel.nextSibling);
+  var sync=function(){b.querySelector(".ddVal").textContent=ddLabel(sel)};
+  sel._ddSync=sync;sync();
+  b.addEventListener("click",function(){openDD(sel)});
+  sel.addEventListener("change",sync);
+  if(sel.id==="g_city")sel.addEventListener("change",syncCustomCity)});
+ enhancePics();syncMultiBtns()}
+function enhancePics(){document.querySelectorAll('#app input[type="file"]').forEach(function(inp){
+  if(inp.dataset.pic||inp.id==="pf_pic")return;inp.dataset.pic="1";inp.classList.add("picHidden");
+  var b=document.createElement("button");b.type="button";b.className="pillBtn picAddBtn";
+  if(inp.id)b.id="picbtn_"+inp.id;
+  var chosen=(inp.id&&typeof pendingPics!=="undefined"&&pendingPics[inp.id])||(inp.id==="g_pic"&&typeof gatePic!=="undefined"&&gatePic);
+  b.textContent=chosen?"Picture selected ✓":"Add picture";
+  inp.parentNode.insertBefore(b,inp);
+  b.addEventListener("click",function(){inp.click()})})}
+function syncCustomCity(){var c=$("#g_city"),w=$("#g_custom_wrap");if(c&&w)w.style.display=c.value==="Other / Custom city"?"":"none"}
+/* v1.23 multi tick list: subjects/classes theme walay dabbe mein tick
+   ke saath multiple choose hote hain, jitne chahe. Chuna hua hidden
+   input mein rehta hai taake draft preservation waisa hi chale. */
+function multiVals(id){var el=document.getElementById(id);return el&&el.value?el.value.split(",").filter(Boolean):[]}
+function multiLabel(kind){var v=multiVals(kind==="subjects"?"g_subjects":"g_classes");
+ if(!v.length)return kind==="subjects"?"Choose subjects":"Choose classes";
+ return kind==="subjects"?v.join(", "):v.map(function(c){return "Class "+c}).join(", ")}
+function syncMultiBtns(){["subjects","classes"].forEach(function(kind){
+ var b=document.getElementById("dd_g_"+kind);if(b)b.querySelector(".ddVal").textContent=multiLabel(kind)})}
+function openMulti(kind){closeDD();
+ var isSub=kind==="subjects",id=isSub?"g_subjects":"g_classes";
+ var opts=isSub?SUBJECTS:[1,2,3,4,5,6,7,8,9,10].map(String);
+ var o=document.createElement("div");o.className="ddOverlay";o.id="ddOverlay";
+ var draw=function(){var cur=multiVals(id);
+  o.innerHTML='<div class="ddSheet"><div class="ddTitle">'+(isSub?"Subjects you teach":"Classes you teach")+'</div>'
+  +'<p class="muted" style="margin:0 4px 8px">Choose as many as you want.</p>'
+  +opts.map(function(v){var on=cur.indexOf(v)>=0;
+   return '<button type="button" class="ddOpt'+(on?" on":"")+'" data-v="'+esc(v)+'"><span>'+esc(isSub?v:"Class "+v)+'</span><span class="ddTick">'+(on?"✓":"○")+'</span></button>'}).join("")
+  +'<button type="button" class="btn" id="ddDone">Done</button></div>';
+  o.querySelectorAll(".ddOpt").forEach(function(b){b.addEventListener("click",function(){
+   var cur2=multiVals(id),v=b.dataset.v,i=cur2.indexOf(v);
+   if(i>=0)cur2.splice(i,1);else cur2.push(v);
+   if(!isSub)cur2.sort(function(a,b2){return +a-+b2});
+   else cur2.sort(function(a,b2){return SUBJECTS.indexOf(a)-SUBJECTS.indexOf(b2)});
+   document.getElementById(id).value=cur2.join(",");
+   syncMultiBtns();draw()})});
+  o.querySelector("#ddDone").addEventListener("click",closeDD)};
+ draw();
+ o.addEventListener("click",function(e){if(e.target===o)closeDD()});
+ document.body.appendChild(o)}
+function render(){var __draft=captureDraft();syncTeacherClass();document.body.className=(isOwner()?"owner ":(theme==="light"?"light ":""))+ageClass();var el=$("#app");if(!me){screen="login"}else if((me.role==="Teacher"&&(!prof(me.username).done))||(me.role==="Principal"&&!prof(me.username).done)){screen="gate"}/* Owner: no Your details gate (Bilal 2026-12-22) - owner login seedha home, do not re-add */
+ var h=topBar();
+ if(screen==="login")h+=vLogin();
+ else if(screen==="gate")h+=vGate();
+ else if(screen==="home")h+=isOwner()?vOwnerHome():me.role==="Principal"?vPrincipalHome():me.role==="Teacher"?vTeacherHome():vStudentHome();
+ else if(screen==="analysis"){if(!isOwner()){screen="more";h+=vMore()}else h+=vOwnerAnalysis()}
+ else if(screen==="profile")h+=vProfile();
+ else if(screen==="diary"){if(me.role==="Principal"||isOwner()){screen="more";h+=vMore()}else h+=vDiary()}
+ else if(screen==="notices")h+=vNotices();
+ else if(screen==="more")h+=vMore();
+ else if(screen==="classes")h+=vClasses();
+ else if(screen==="classDetail")h+=vClassDetail(arg);
+ else if(screen==="attendance"){if(isOwner()){screen="more";h+=vMore()}else h+=vAttendance(arg)}
+ else if(screen==="studentDetail")h+=vStudentDetail(arg);
+ else if(screen==="homework"){if(me.role!=="Student"){screen="more";h+=vMore()}else h+=vHomework()}
+ else if(screen==="hwCheck"){if(me.role!=="Teacher"){screen="more";h+=vMore()}else h+=vHwCheck()}
+ else if(screen==="leaves"){if(isOwner()){screen="more";h+=vMore()}else h+=vLeaves()}
+ else if(screen==="events"){if(isOwner()){screen="more";h+=vMore()}else h+=vEvents()}
+ else if(screen==="result")h+=vResult(arg);
+ else if(screen==="complaints")h+=vComplaints();
+ else if(screen==="picture"){if(isOwner()){screen="more";h+=vMore()}else h+=vPicture(arg)}
+ else if(screen==="tt"){if(isOwner()){screen="more";h+=vMore()}else h+=vTT()}
+ else if(screen==="attCheck")h+=isOwner()?vOwnerAttendance():vAttCheck();
+ else if(screen==="teachers")h+=vTeachers();
+ else if(screen==="teacherDetail")h+=vTeacherDetail(arg);
+ else if(screen==="search"){if(me.role==="Teacher"){screen="more";h+=vMore()}else h+=vSearch()}
+ else if(screen==="birthdays")h+=vBirthdays();
+ else if(screen==="topStudents"){if(!isBoss()){screen="more";h+=vMore()}else h+=vTopStudents()}
+ else if(screen==="weeklyReport"){if(!isBoss()){screen="more";h+=vMore()}else h+=vWeeklyReport(arg)}
+ else if(screen==="schoolTime"){if(isOwner()){screen="more";h+=vMore()}else h+=vSchoolTime()}
+ else if(screen==="appSettings")h+=vAppSettings();
+ else if(screen==="safety")h+=vSafety();
+ else if(screen==="yearData"){if(!isBoss()){screen="more";h+=vMore()}else h+=vYearData()}
+ el.innerHTML=topBar()+yearSaveBanner()+punchReminder()+attendanceReminder()+hwBanner()+h.slice(topBar().length)+backBtn()+nav();restoreDraft(__draft);renderedScreen=screen;renderedArg=arg;if(draftPurgeAll){draftStore={};draftPurgeAll=false;draftPurge=[]}else if(draftPurge.length){var __p=draftPurge;draftPurge=[];Object.keys(draftStore).forEach(function(k){if(__p.indexOf(k.split("|").pop())>=0)delete draftStore[k]})}enhanceSelects();syncCustomCity();if(screen==="homework")hwMarkSeen()}
+function vProfile(){var p=prof(me.username);
+ return '<div class="card center">'+picHtml(me.username,"bigpic")+'<h2 class="profileName">'+esc(myName())+'</h2>'
+ +(isOwner()?"":'<div class="picBtns"><button type="button" class="pillBtn" onclick="document.getElementById(\'pf_pic\').click()">Change picture</button>'
+ +'<button type="button" class="pillBtn" '+(p.pic?'onclick="removeProfilePic()"':'disabled')+'>Remove picture</button></div>'
+ )+'<input type="file" id="pf_pic" accept="image/*" style="display:none" onchange="profilePicFile(this)">'
+ +'<div class="profileChip"><span class="chip">'+esc(me.role)+((me.subjects&&me.subjects.length)?" \u00b7 "+esc(me.subjects.join(", ")):(me.subject?" \u00b7 "+esc(me.subject):""))+(me.cls?" \u00b7 Class "+me.cls:"")+'</span></div>'
+ +(me.role==="Teacher"&&teacherClasses().length?'<p class="muted">Your assigned classes: '+teacherClasses().map(function(c){return "Class "+c}).join(", ")+'.</p>':"")
+ +'<button class="btn btnRed" onclick="logout()">Log out</button></div>'}
+function profilePicFile(inp){if(!inp.files[0])return;readPic(inp.files[0],function(data){
+ DB.profiles[me.username]=Object.assign({},prof(me.username),{pic:data,updatedAt:Date.now()});save();toast("Profile picture saved")})}
+function removeProfilePic(){var p=Object.assign({},prof(me.username));delete p.pic;p.updatedAt=Date.now();DB.profiles[me.username]=p;save();toast("Profile picture removed")}
+function vLogin(){return '<div class="card"><h2>Welcome</h2><p class="muted">Login with the username and password given by the school office.</p><label>Username</label><input id="lu" autocomplete="off"><label>Password</label><input id="lp" type="password"><button class="btn" onclick="doLogin()">Log in</button><p class="muted" style="text-align:center;margin-top:10px">LSE v'+APP_VERSION+'</p></div>'}
+var gatePic=null;
+function vGate(){var isT=me.role==="Teacher",ex=prof(me.username);
+ var exPhone=String(ex.phone||"").replace(/^\+92/,""),exCityIn=CITIES.indexOf(ex.city)>=0;
+ return '<div class="card"><h2>Your details</h2><p class="muted">Fill this one time. Profile picture is optional and can be changed later.</p>'
+ +(isT?'<p class="muted">Your classes are assigned by the school office in the Panel. You cannot choose or change them here.</p>':"")
+ +'<label>Full name</label><input id="g_name" value="'+esc(ex.name||me.name||"")+'"><label>Father name</label><input id="g_father" value="'+esc(ex.father||"")+'">'
+ +'<label>Education</label><input id="g_edu" value="'+esc(ex.education||"")+'"><label>Phone (+92)</label><div style="display:flex;gap:6px;align-items:center"><b>+92</b><input id="g_phone" placeholder="333 1234567" value="'+esc(exPhone)+'"></div>'
+ +'<label>City</label><select id="g_city">'+CITIES.map(function(c){return '<option'+(((exCityIn?ex.city:ex.city?"Other / Custom city":CITIES[0]))===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select>'
+ +'<div id="g_custom_wrap"'+((!exCityIn&&ex.city)?'':' style="display:none"')+'><label>Custom city</label><input id="g_custom" value="'+esc(exCityIn?"":(ex.city||""))+'"></div><label>Full address</label><input id="g_addr" value="'+esc(ex.address||"")+'"><label>Date of birth (for birthday list)</label><input type="date" id="g_dob" value="'+esc(ex.dob||"")+'">'
+ +(isT?'<label>Subjects you teach (choose as many as you want)</label><input type="hidden" id="g_subjects" value="'+esc(profSubjects(ex,me.subject).join(","))+'"><button type="button" class="ddBtn" id="dd_g_subjects" onclick="openMulti(\'subjects\')"><span class="ddVal"></span><span class="ddChev">▾</span></button>'
+ +'<p class="muted">Classes assigned by the school office: '+esc((me.teachClasses&&me.teachClasses.length)?me.teachClasses.join(", "):"none yet — please ask the school office")+(me.classTeacher?' · Class teacher of Class '+esc(me.classTeacher):"")+'</p>':"")
+ +'<label>Profile picture (optional)</label><br><input type="file" id="g_pic" accept="image/*" onchange="gatePicFile(this)">'
+ +'<div id="g_prev">'+(gatePic?'<img class="bigpic" src="'+safeImg(gatePic)+'"">':ex.pic?'<img class="bigpic" src="'+safeImg(ex.pic)+'"">':"")+'</div><button class="btn" onclick="saveGate()">Save and continue</button></div>'}
+function gatePicFile(inp){readPic(inp.files[0],function(data){
+ if(window.Android&&Android.checkProfileFace){try{var r=Android.checkProfileFace(data);if(r===0){toast("Please add a clear photo of your face.");return}}catch(e){}}
+ gatePic=data;var gb=document.getElementById("picbtn_g_pic");if(gb)gb.textContent="Picture selected \u2713";$("#g_prev").innerHTML='<img class="bigpic" src="'+safeImg(data)+'"">'})}
+function saveGate(){var phone=$("#g_phone").value.replace(/\D/g,"");if(phone.startsWith("0"))phone=phone.slice(1);
+ if(!/^3\d{9}$/.test(phone)){toast("Enter a correct Pakistan mobile number");return}
+ var city=$("#g_city").value;if(city==="Other / Custom city"){city=$("#g_custom").value.trim();if(city.length<3){toast("Write your city name");return}}
+ if($("#g_name").value.trim().length<3||$("#g_addr").value.trim().length<8){toast("Fill name and full address correctly");return}
+ var ex=prof(me.username);
+ var p=Object.assign({},ex,{name:$("#g_name").value.trim(),father:$("#g_father").value.trim(),education:$("#g_edu").value.trim(),phone:"+92"+phone,city:city,address:$("#g_addr").value.trim(),pic:gatePic||ex.pic||null,dob:$('#g_dob').value||null,done:true,updatedAt:Date.now()});
+ if(me.role==="Teacher"){var subs=profSubjects({subjects:multiVals("g_subjects")});
+  if(!subs.length){toast("Choose at least one subject");return}
+  p.subjects=subs;p.subject=subs[0];delete p.teachClasses;delete p.classTeacher;
+  me.subjects=subs;me.subject=p.subject;me.cls=me.classTeacher||me.cls}
+ DB.profiles[me.username]=p;clearDrafts(["g_name","g_father","g_edu","g_phone","g_city","g_custom","g_addr","g_dob","g_subject","g_subjects","g_classes","g_cls"]);gatePic=null;localStorage.setItem("pro_me",JSON.stringify(me));hist=[];screen="home";arg=null;save();toast("Saved")}
+function punchCard(){var t=today(),rec=(DB.punch[me.username]||{})[t]||{};
+ /* v1.20: dono punch ho jayein to Today's Punch dabba home se hat jata
+    hai. Agle din rec khaali hota hai, dabba rozana dobara aa jata hai. */
+ if(rec.in&&rec.out)return "";
+ /* v1.20 button rang: punch in se pehle Punch in teal, Punch out halka.
+    Punch in ke baad Punch out teal/blue, Punch in halka. Punch out ke
+    baad dono halke. Agle din rec khaali hota hai, rang khud reset. */
+ var inCls=!rec.in&&!rec.out?"btn":"btn btn2",outCls=rec.in&&!rec.out?"btn":"btn btn2";
+ var st=schoolTime();return '<div class="card"><h2>'+icon("punch","hic")+'Today\'s Punch</h2><p class="muted">School time: '+fmtTime(st.start)+' to '+fmtTime(st.end)+'</p><p class="muted">'+(rec.in?"Punched in at "+rec.in:"Not punched in yet")+(rec.out?" · Out at "+rec.out:"")+'</p>'
+ +'<div class="grid"><button class="'+inCls+'" onclick="punch(\'in\')">Punch in</button><button class="'+outCls+'" onclick="punch(\'out\')">Punch out</button></div></div>'}
+function punch(k){DB.punch[me.username]=DB.punch[me.username]||{};DB.punch[me.username][today()]=DB.punch[me.username][today()]||{};
+ DB.punch[me.username][today()][k]=new Date().toTimeString().slice(0,5);save();toast("Punch saved")}
+function tile(s,label,sub,a){return '<button class="tile" onclick="go(\''+s+'\''+(a!=null?",'"+a+"'":"")+')"><span class="ticon">'+icon(iconFor(s,label))+'</span><span class="tlabel">'+label+'</span><small>'+sub+'</small></button>'}
+function vTeacherHome(){
+ /* v1.21: teacher home/More par homework card/option nahi.
+    Homework sirf student ke paas hai.
+    v1.18: jab tak aaj ki poori attendance na lag jaye, home ke upar
+    chhota sa "Attendance pending" aata hai (bara banner nahi); dabane
+    par attendance screen khulti hai, poori lag jane par hat jata hai.
+    Har roz date badalne par ye dobara aa jata hai. */
+ /* v1.43: teacher home se Diary/Notices/Search cards hata diye —
+    Diary aur Notices neeche bottom nav mein pehle se hain, Search
+    teacher ke layout se totally gaya (More mein bhi nahi). */
+ return punchCard()+'<div class="grid">'
+ +tile("classes","My Classes","Attendance inside")
+ +tile("tt","My Timetable","Day by day")+tile("events","Events","School calendar")
+ +tile("leaves","Leave","Apply for leave")+tile("complaints","Complaints","Write or read")
+ +tile("birthdays","Birthdays","Today and this week")
+ +'</div><div class="card"><h3>Upload</h3><div class="grid">'
+ +tile("picture","Timetable picture","Replace only","timetable")+tile("picture","Date sheet","Text + picture","datesheet")
+ +'</div></div>'}
+function vStudentHome(){var age=ageClass(),sub=age==="age-junior"?"Ready to learn and play?":age==="age-mid"?"Ready for a great school day?":"Your school dashboard";var t=attTotals(me.username),hw=hwPending().length;
+ return '<div class="card center">'+(age==="age-junior"?'<div class="heroStars">★ ★ ★</div>':"")+'<h2>Assalam-o-Alaikum, '+esc(myName())+'</h2><span class="chip">Class '+esc(me.cls)+'</span><p class="muted">'+sub+'</p>'
+ +'<div class="ring" style="background:conic-gradient(#2dd4bf '+(t.pct||0)+'%,#223258 0)"><div class="ringInner">'+(t.pct==null?"--":t.pct+"%")+'</div></div><p class="muted">My attendance</p></div>'
+ +'<div class="grid">'+tile("diary","Diary","Today\'s diary")+tile("homework","Homework",hw+" left to do")
+ +tile("result","My Result","Report card picture",me.username)
+ +tile("picture","Timetable","Class timetable","timetable")+tile("picture","Date Sheet","Exam dates","datesheet")
+ +tile("events","Events","School calendar")+tile("leaves","Leave","Apply for leave")
+ +tile("search","Search","Teachers")
+ +tile("birthdays","Birthdays","Today and this week")+'</div>'}
+
+/* ===== v1.54 Owner (interface 1, maroon + gold) =====
+   Owner sirf dekhta hai: school analysis/growth, aaj kitne bachay
+   aaye, complaints aur notices. Diary, homework,
+   attendance lagana, school time, leave approve, delete/edit
+   owner ke paas NAHI hai (Bilal 2026-12-22). No details gate. */
+function ownerStats(){
+ var students=DB.users.filter(function(u){return u.role==="Student"});
+ var teachers=DB.users.filter(function(u){return u.role==="Teacher"});
+ var t=today(),p=0,a=0,stuSet={};students.forEach(function(u){stuSet[u.username]=1});
+ Object.keys(DB.attendance).forEach(function(k){if(k.indexOf(t+"|")!==0)return;
+  Object.keys(DB.attendance[k]).forEach(function(u){if(!stuSet[u])return;if(DB.attendance[k][u]==="P")p++;if(DB.attendance[k][u]==="A")a++})});
+ var op=0,oa=0;
+ Object.keys(DB.attendance).forEach(function(k){Object.keys(DB.attendance[k]).forEach(function(u){
+  if(!stuSet[u])return;if(DB.attendance[k][u]==="P")op++;if(DB.attendance[k][u]==="A")oa++})});
+ var punchToday=teachers.filter(function(u){var r=(DB.punch[u.username]||{})[t];return r&&r.in}).length;
+ var principals=DB.users.filter(function(u){return u.role==="Principal"});
+ var principalPunchToday=principals.filter(function(u){var r=(DB.punch[u.username]||{})[t];return r&&r.in}).length;
+ var weekAgo=Date.now()-7*864e5;
+ return{students:students,teachers:teachers,present:p,absent:a,
+  notMarked:Math.max(0,students.length-p-a),
+  pct:(p+a)?Math.round(p*100/(p+a)):null,
+  overallPct:(op+oa)?Math.round(op*100/(op+oa)):null,overallP:op,overallA:oa,
+  punchToday:punchToday,principals:principals,principalPunchToday:principalPunchToday,
+  teacherPct:teachers.length?Math.round(punchToday*100/teachers.length):null,
+  principalPct:principals.length?Math.round(principalPunchToday*100/principals.length):null,
+  complaints:DB.complaints.length,
+  complaintsPct:students.length?Math.round(DB.complaints.length*100/students.length):null,
+  complaintsWeek:DB.complaints.filter(function(c){return (c.createdAt||0)>=weekAgo}).length,
+  notices:DB.notices.length,
+  pendingLeave:DB.leaves.filter(function(l){return l.status==="Pending"}).length}}
+function ownerTile(scr,label,sub){return '<button class="tile" onclick="go(\''+scr+'\')"><span class="ticon">'+icon(iconFor(scr,label))+'</span><span class="tlabel">'+label+'</span><small>'+sub+'</small></button>'}
+function vOwnerHome(){var st=ownerStats();
+ var dateStr=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ return '<div class="ownerHero"><div class="oSalam">Assalam-o-Alaikum,</div><h2>'+esc(myName())+'</h2>'
+ +'<span class="chip gold">Owner</span>'
+ +'<p>With respect and gratitude, welcome to your school. May Allah bless LSE School and everyone who learns and teaches here.</p>'
+ +'<p style="font-size:12px">'+esc(dateStr)+'</p></div>'
+ +'<div class="card"><h2>School Overview</h2><p class="muted">A quick look at your school today.</p><div class="grid">'
+ +'<div class="tile"><span class="ticon">'+icon("classes")+'</span><div class="ownerStat">'+st.students.length+'</div><span class="tlabel">Total Students</span><small>Classes 1 to 10</small></div>'
+ +'<div class="tile"><span class="ticon">'+icon("teachers")+'</span><div class="ownerStat">'+st.teachers.length+'</div><span class="tlabel">Total Teachers</span><small>'+st.punchToday+'/'+st.teachers.length+' present today'+(st.teacherPct!=null?' &middot; '+st.teacherPct+'%':"")+'</small></div>'
+ +'<div class="tile"><span class="ticon">'+icon("teachers")+'</span><div class="ownerStat">'+(st.principalPct==null?"--":st.principalPct+"%")+'</div><span class="tlabel">Principal Attendance</span><small>'+st.principalPunchToday+'/'+st.principals.length+' principal present today</small></div>'
+ +'<div class="tile"><span class="ticon">'+icon("complaints")+'</span><div class="ownerStat">'+st.complaints+'</div><span class="tlabel">Complaints</span><small>'+(st.complaintsPct!=null?st.complaintsPct+'% of students':"")+'</small></div>'
+ +'</div></div>'
+ +'<div class="ownerPresent"><h2 style="color:#fff;margin:0 0 4px">Present Today</h2>'
+ +'<p class="muted">Students who came to school today</p>'
+ +'<div class="big">'+st.present+' <span style="font-size:20px">/ '+st.students.length+'</span></div>'
+ +'<div class="bar" style="margin:10px 0"><i style="width:'+(st.pct||0)+'%"></i></div>'
+ +'<p class="muted" style="margin:0">Present '+st.present+' &middot; Absent '+st.absent+' &middot; Not marked yet '+st.notMarked+(st.pct!=null?' &middot; '+st.pct+'% present':"")+'</p></div>'
+ +'<div class="card"><h2>School Today</h2><div class="grid">'
+ +ownerTile("attCheck","Attendance Today",st.present+" present today")
+ +ownerTile("complaints","Complaints",st.complaints+" total"+(st.complaintsPct!=null?" \u00b7 "+st.complaintsPct+"%":""))
+ +ownerTile("notices","Notices",st.notices+" notices")
+ +ownerTile("analysis","School Analysis","Growth and progress")
+ +'</div></div>'}
+function vOwnerAttendance(){var st=ownerStats(),t=today();
+ var rows=[1,2,3,4,5,6,7,8,9,10].map(function(c){
+  var stu=studentsOf(c),rec=DB.attendance[t+"|"+c]||{};
+  var p=stu.filter(function(u){return rec[u.username]==="P"}).length;
+  var a=stu.filter(function(u){return rec[u.username]==="A"}).length;
+  var pct=(p+a)?Math.round(p*100/(p+a)):0;
+  return '<div class="row" onclick="go(\'classDetail\','+c+')"><span style="flex:1"><b>Class '+c+'</b>'
+  +'<div class="muted">'+p+' present &middot; '+a+' absent &middot; '+(stu.length-p-a)+' not marked &middot; '+stu.length+' students</div>'
+  +'<div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div></span><b>'+((p+a)?pct+"%":"--")+' &rsaquo;</b></div>'}).join("");
+ return '<div class="ownerPresent"><h2 style="color:#fff;margin:0 0 4px">Attendance Today</h2>'
+ +'<p class="muted">'+esc(t)+'</p>'
+ +'<div class="big">'+st.present+' <span style="font-size:20px">/ '+st.students.length+' present</span></div>'
+ +'<p class="muted" style="margin:0">Absent '+st.absent+' &middot; Not marked yet '+st.notMarked+(st.pct!=null?' &middot; '+st.pct+'% present':"")+'</p></div>'
+ +'<div class="card"><h2>Class by Class</h2><p class="muted">Tap a class to see which students are present today. Attendance is marked by the class teacher.</p>'+rows+'</div>'}
+function vOwnerAnalysis(){var st=ownerStats();
+ var maxCls=Math.max(1,Math.max.apply(null,[1,2,3,4,5,6,7,8,9,10].map(function(c){return studentsOf(c).length})));
+ var classRows=[1,2,3,4,5,6,7,8,9,10].map(function(c){var n=studentsOf(c).length;
+  return '<div class="row"><span style="flex:1"><b>Class '+c+'</b><div class="bar" style="margin-top:6px"><i style="width:'+Math.round(n*100/maxCls)+'%"></i></div></span><b>'+n+' students</b></div>'}).join("");
+ var saved=Object.keys(DB.savedYears||{}).sort();
+ var growth;
+ if(saved.length){var last=DB.savedYears[saved[saved.length-1]];
+  var ds=st.students.length-((last.totals||{}).students||0);
+  var dt=st.teachers.length-((last.totals||{}).teachers||0);
+  growth='<div class="row"><span class="muted">Students since saved year '+esc(saved[saved.length-1])+'</span><b>'+(ds>=0?"+":"")+ds+'</b></div>'
+  +'<div class="row"><span class="muted">Teachers since saved year '+esc(saved[saved.length-1])+'</span><b>'+(dt>=0?"+":"")+dt+'</b></div>'
+  +'<p class="muted">Saved years: '+saved.map(esc).join(", ")+'</p>'}
+ else growth='<p class="muted">Year growth will show here after the principal saves year data. Current totals are shown above.</p>';
+ return '<div class="card"><h2>School Analysis</h2><p class="muted">How LSE School is growing.</p><div class="grid">'
+ +'<div class="tile"><div class="ownerStat">'+st.students.length+'</div><span class="tlabel">Students</span><small>Classes 1 to 10</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+st.teachers.length+'</div><span class="tlabel">Teachers</span><small>'+st.punchToday+' punched in today</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+(st.pct==null?"--":st.pct+"%")+'</div><span class="tlabel">Present Today</span><small>'+st.present+' present, '+st.absent+' absent</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+(st.overallPct==null?"--":st.overallPct+"%")+'</div><span class="tlabel">Overall Attendance</span><small>'+st.overallP+' present, '+st.overallA+' absent in all records</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+(st.teacherPct==null?"--":st.teacherPct+"%")+'</div><span class="tlabel">Teacher Attendance Today</span><small>'+st.punchToday+' of '+st.teachers.length+' teachers present</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+(st.principalPct==null?"--":st.principalPct+"%")+'</div><span class="tlabel">Principal Attendance Today</span><small>'+st.principalPunchToday+' of '+st.principals.length+' principal present</small></div>'
+ +'<div class="tile"><div class="ownerStat">'+(st.complaintsPct==null?"--":st.complaintsPct+"%")+'</div><span class="tlabel">Complaints</span><small>'+st.complaints+' complaints \u00b7 percent of students</small></div>'
+ +'</div></div>'
+ +'<div class="card"><h3>Students in Each Class</h3>'+classRows+'</div>'
+ +'<div class="card"><h3>School Health</h3>'
+ +'<div class="row"><span class="muted">Teacher attendance today</span><b>'+st.punchToday+'/'+st.teachers.length+(st.teacherPct!=null?' \u00b7 '+st.teacherPct+'%':"")+'</b></div>'
+ +'<div class="row"><span class="muted">Principal attendance today</span><b>'+st.principalPunchToday+'/'+st.principals.length+(st.principalPct!=null?' \u00b7 '+st.principalPct+'%':"")+'</b></div>'
+ +'<div class="row"><span class="muted">Complaints (total)</span><b>'+st.complaints+(st.complaintsPct!=null?' \u00b7 '+st.complaintsPct+'% of students':"")+'</b></div>'
+ +'<div class="row"><span class="muted">Complaints (last 7 days)</span><b>'+st.complaintsWeek+'</b></div>'
+ +'<div class="row"><span class="muted">Notices posted</span><b>'+st.notices+'</b></div>'
+ +'<div class="row"><span class="muted">Leave applications waiting</span><b>'+st.pendingLeave+'</b></div>'
+ +'<p class="muted">Complaints can be read from More. Leave is approved by the principal.</p></div>'
+ +'<div class="card"><h3>Growth</h3>'+growth+'</div>'}
+function vPrincipalHome(){var tc=DB.users.filter(function(u){return u.role==="Teacher"}).length,sc=DB.users.filter(function(u){return u.role==="Student"}).length;
+ var pend=DB.leaves.filter(function(l){return l.status==="Pending"}).length;
+ var attToday=Object.keys(DB.attendance).filter(function(k){return k.indexOf(today()+"|")===0}).reduce(function(a,k){Object.keys(DB.attendance[k]).forEach(function(u){if(DB.attendance[k][u]==="P")a.p++;if(DB.attendance[k][u]==="A")a.a++});return a},{p:0,a:0});
+ var attPct=(attToday.p+attToday.a)?Math.round(attToday.p*100/(attToday.p+attToday.a))+"%":"--";
+ return '<div class="card"><h2>School Summary</h2><div class="grid"><div class="tile"><span class="ticon">'+icon("attendance")+'</span><span class="tlabel">Today Present</span><small>'+attPct+' ('+attToday.p+' present, '+attToday.a+' absent)</small></div><div class="tile"><span class="ticon">'+icon("leave")+'</span><span class="tlabel">Pending Leave</span><small>'+pend+' waiting</small></div><div class="tile"><span class="ticon">'+icon("teachers")+'</span><span class="tlabel">Teachers</span><small>'+tc+' teachers</small></div><div class="tile"><span class="ticon">'+icon("classes")+'</span><span class="tlabel">Students</span><small>'+sc+' students</small></div></div></div>'}
+
+/* ===== v1.49 Play-Store style app features =====
+   Splash, pull-to-refresh, dark/light theme aur role wala Search
+   pehle se thay (teacher Search Bilal ne hataya tha, wapas NAHI
+   aaya). Naya: offline banner, App Settings mein notifications
+   Bilal ne v1.49 mein hataye, wapas nahi aane.
+   Honest limit: app Play Store par nahi hai, auto-update
+   nahi hota. */
+var APP_VERSION="1.68";
+function setOfflineBar(){var el=document.getElementById("offlineBar");if(el)el.classList.toggle("show",!navigator.onLine)}
+window.addEventListener("offline",function(){setOfflineBar();toast("No internet connection")});
+window.addEventListener("online",function(){setOfflineBar();toast("Back online");if(me)load()});
+function noticePermState(){try{if(window.Android&&Android.noticePermissionState)return Android.noticePermissionState()}catch(e){}return "unknown"}
+function enableNotifications(){
+ /* Permission pehle, notification baad mein. */
+ if(noticePermState()==="granted"){toast("Notifications are already on");return}
+ if(window.Android&&Android.requestNoticePermission){try{Android.requestNoticePermission();toast("Please allow notifications")}catch(e){toast("Notifications are not available on this device")}}
+ else toast("Notifications are not available on this device")}
+window.__proNoticePermission=function(granted){toast(granted?"Notifications are on":"Notifications were not allowed");if(screen==="appSettings")render()};
+function shareApp(){
+ var text="LSE School App (v"+APP_VERSION+") — diary, attendance, notices and more for students, teachers, principal and owner. Please ask the school office for the app file and your login.";
+ if(window.Android&&Android.shareText){try{if(Android.shareText("Share LSE App",text))return}catch(e){}}
+ if(navigator.share){navigator.share({title:"LSE School App",text:text}).catch(function(){});return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Share text copied")}).catch(function(){toast("Sharing is not available on this device")});return}
+ toast("Sharing is not available on this device")}
+function vibrationOn(){try{return localStorage.getItem("pro_vibration")!=="off"}catch(e){return true}}
+function toggleVibration(){var on=!vibrationOn();try{localStorage.setItem("pro_vibration",on?"on":"off")}catch(e){}
+ if(on&&navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+ toast(on?"Vibration on":"Vibration off");render()}
+function syncNow(){if(!navigator.onLine){toast("No internet connection");return}
+ toast("Syncing...");load().then(function(){toast("Synced with cloud")}).catch(function(){toast("Sync failed. Try again")})}
+function setRow(ic,label,sub,right,onclick){return '<button type="button" class="setRow"'+(onclick?' onclick="'+onclick+'"':"")+'><span class="setIcon">'+icon(ic)+'</span><span class="setLabel">'+label+(sub?'<small>'+sub+'</small>':"")+'</span>'+right+'</button>'}
+function vAppSettings(){
+ var perm=noticePermState(),p=prof(me.username);
+ var acct=setRow("image","Profile picture","","<span class=\"setChev\">›</span>","go('profile')");
+ if(me.role==="Student")acct+=setRow("layers","My class","","<span class=\"setVal\">Class "+esc(me.cls)+"</span>");
+ else if(me.role==="Teacher"){
+  acct+=setRow("book","My subjects","","<span class=\"setVal\">"+esc(subjectsText(p,me.subject)||"—")+"</span>");
+  acct+=setRow("layers","My class",myClass()?"Class teacher":"",'<span class="setVal">'+(myClass()?"Class "+myClass():"—")+"</span>");}
+ else acct+=setRow("teachers","My role","","<span class=\"setVal\">"+esc(me.role)+"</span>");
+ acct+=setRow("cloud","Cloud save","","<span class=\"setPill\">Sync now</span>","syncNow()");
+ var pref=setRow("globe","Language","","<span class=\"setVal\">English</span><span class=\"setChev\">›</span>","toast('App language is English')");
+ pref+=setRow("theme","Themes","","<span class=\"setVal\">"+(theme==="light"?"Light":"Dark")+"</span><span class=\"setChev\">›</span>","toggleTheme()");
+ pref+=setRow("notices","Notifications",perm==="granted"?"":"For notices and school updates",'<span class="switch'+(perm==="granted"?" on":"")+'"><i></i></span>',"enableNotifications()");
+ pref+=setRow("vibrate","Vibration","",'<span class="switch'+(vibrationOn()?" on":"")+'"><i></i></span>',"toggleVibration()");
+ pref+=setRow("share","Share app","","<span class=\"setChev\">›</span>","shareApp()");
+ return '<div class="card setHead">'+picHtml(me.username,"bigpic")+'<span><h2 style="margin:0">'+esc(myName())+'</h2><span class="chip">'+esc(me.role)+(me.role==="Student"&&me.cls?" · Class "+me.cls:"")+'</span></span></div>'
+ +'<div class="setGroup">ACCOUNT</div><div class="setCard">'+acct+'</div>'
+ +'<div class="setGroup">PREFERENCES</div><div class="setCard">'+pref+'</div>'
+ +'<div class="setGroup">ABOUT</div><div class="setCard">'+setRow("shield","App safety &amp; privacy","","<span class=\"setChev\">›</span>","go('safety')")+'</div>'
+ +'<p class="muted" style="text-align:center;margin-top:14px">LSE v'+APP_VERSION+'</p>'}
+function copyInstallMessage(){
+ var text="Assalamu Alaikum! This is the LSE School App, made by Hafiz Bilal Tariq (HBT) for LSE School students, teachers, principal and owner. It is not from the Play Store, so Android may warn \u201cThis file can harm your phone\u201d or \u201cHarmful app blocked.\u201d That warning comes for every app installed outside the Play Store. Tap More details, then Install anyway. You can also scan it in Play Store \u2192 your profile \u2192 Play Protect \u2192 Scan. Please install only the file given by the school office, and update over the old app \u2014 do not delete first, so your login stays saved.";
+ function done(){toast("Install message copied")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text,done)});return}
+ fallbackCopy(text,done)}
+function fallbackCopy(text,done){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done()}catch(e){toast("Copy is not available on this device")}}
+function vSafety(){
+ return '<button class="back" style="margin:0 0 12px" onclick="window.__proBack()">'+icon("back")+'Back to App Settings</button>'
+ +'<h2 class="safeTitle">App safety <span>&amp; privacy</span></h2>'
+ +'<div class="safeCard"><h3>MADE BY</h3><p><b>LSE School App</b> is made by <b>Hafiz Bilal Tariq &middot; HBT</b> for LSE School students, teachers, principal and owner. It is a school app \u2014 diary, attendance, notices, homework, timetable, date sheet and results.</p></div>'
+ +'<div class="safeCard"><h3>PERMISSIONS \u2014 AND WHY</h3>'
+ +'<p><b>Internet</b> \u2014 log in and sync school data, so diary, attendance, notices and results stay up to date on every phone.</p>'
+ +'<p><b>Notifications</b> \u2014 school notices and updates. The app asks first, and they stay off until you allow them.</p>'
+ +'<p><b>Photos</b> \u2014 only when you choose a picture for your profile, diary, notice, report card, complaint, timetable or date sheet. The app cannot browse your photos by itself.</p>'
+ +'<p><b>Vibrate</b> \u2014 small tap feedback and notification vibration. You can turn it off in App Settings.</p>'
+ +'<p>This app has <b>no camera, microphone, contacts, location, SMS or call-log</b> permission. There are <b>no ads and no trackers</b>.</p></div>'
+ +'<div class="safeCard"><h3>YOUR DATA</h3><p>Your account is made by the school office. School data saves to the school cloud account, so it comes back when you log in again, and each person sees only what their role allows \u2014 students see their own class, teachers their own classes, the principal the school summary, and the owner the school analysis and complaints.</p><p>There are <b>no ads and no trackers</b> in this app.</p></div>'
+ +'<div class="safeCard"><h3>INSTALL HELP \u2014 WHY DOES MY PHONE WARN ME?</h3>'
+ +'<p>When you install this app, Android or Play Protect may say <b>\u201cThis file can harm your phone\u201d</b> or <b>\u201cHarmful app blocked.\u201d</b></p>'
+ +'<p>This app is made by <b>HBT</b> and is shared directly as a file. It is <b>not from the Play Store</b>, so Android warns about it \u2014 the same warning appears for every app installed outside the Play Store. The warning is about <b>where the app came from</b>, not proof that the app is a virus.</p>'
+ +'<p>To install: tap <b>More details</b>, then <b>Install anyway</b>. You can also open <b>Play Store \u2192 your profile \u2192 Play Protect \u2192 Scan</b> to scan the app.</p>'
+ +'<p>Only install this app from the school office or a person you trust, update over the old app instead of deleting first, and you can delete it at any time, like any other app.</p>'
+ +'<button type="button" class="safeBtn" onclick="copyInstallMessage()">Copy install message</button></div>'
+ +'<p class="muted" style="text-align:center">LSE v'+APP_VERSION+'</p>'}
+function vMore(){var items=[];
+ if(isOwner())items=[["analysis","School Analysis"],["attCheck","Attendance Today"],["complaints","Complaints"],["teachers","Teachers"],["classes","Classes"],["topStudents","Top Students"],["yearData","Year Data"],["birthdays","Birthdays"],["search","Search"]];
+ else if(me.role==="Principal")items=[["schoolTime","School Time"],["attCheck","Attendance Check"],["teachers","Teachers"],["classes","Classes"],["leaves","Leave Approvals"],["events","Events"],["complaints","Complaints"],["search","Search"],["topStudents","Top Students"],["yearData","Year Data"],["birthdays","Birthdays"]];
+ else if(me.role==="Teacher")items=[["classes","My Classes"],["hwCheck","Homework Check"],["tt","My Timetable"],["leaves","Leave"],["events","Events"],["complaints","Complaints"],["birthdays","Birthdays"]];
+ else items=[["diary","Diary"],["result","My Result"],["leaves","Leave"],["events","Events"],["complaints","Complaints"],["search","Search"],["birthdays","Birthdays"]];
+ return '<div class="card"><h2>More</h2>'+items.map(function(i){return '<div class="row" onclick="go(\''+(i[0]==="picture"||i[0]==="picture2"?"picture":i[0])+'\''+(i[0]==="result"?",'"+me.username+"'":i[0]==="picture"?",'timetable'":i[0]==="picture2"?",'datesheet'":"")+')"><span><span class="ric">'+icon(iconFor(i[0],i[1]))+'</span>'+i[1]+(i[0]==="schoolTime"?' <span class="chip">'+fmtTime(schoolTime().start)+' - '+fmtTime(schoolTime().end)+'</span>':'')+'</span><b>›</b></div>'}).join("")+'<div class="row" onclick="go(\'appSettings\')"><span><span class="ric">'+icon("settings")+'</span>App Settings</span><b>›</b></div></div>'}
+var addOpen={},confirmDel="";
+function toggleAdd(k){addOpen[k]=!addOpen[k];render()}
+function addSection(k,label,form){if(!form)return "";
+ if(addOpen[k])return '<div style="text-align:right;margin:2px 4px 8px"><button class="btn btn2 small" onclick="toggleAdd(\''+k+'\')">Close</button></div>'+form;
+ return '<div class="card" style="padding:12px 16px"><button class="btn small" onclick="toggleAdd(\''+k+'\')">+ '+label+'</button></div>'}
+function delBtn(k,id){var key=k+"|"+id;return '<button class="btn btnRed small" onclick="delItem(\''+k+'\',decodeURIComponent(\''+encodeURIComponent(id)+'\'))">'+(confirmDel===key?"Confirm delete?":"Delete")+'</button>'}
+/* v1.38 diary filter (v1.36 se sakht): teacher ko sirf apne subjects ki diary dikhti
+   hai (jitne subjects parhata hai, un sab ki; dusre subject/teacher
+   ki nahi). Student ko sirf apni class ki diary dikhti hai.
+   Principal ke paas diary hai hi nahi. */
+function diaryForMe(d){if(!me||!d)return false;
+ /* v1.38: diary 24 ghante baad khud reset — teacher/student dono ko
+    nazar nahi aati, nayi diary dalne par phir dikhti hai. Render par
+    bhi age check hai taake khuli app mein bhi purani diary hat jaye. */
+ if(Date.now()-(d.createdAt||0)>=864e5)return false;
+ if(me.role==="Student")return +d.cls===+me.cls;
+ if(me.role==="Teacher"){var sub=canonSubject(d.subject);
+  /* v1.39 asal fix: teacher ko sirf wohi diary dikhti hai jo us ne
+     khud di hai (byUser), apne subject ki aur apni class ki.
+     Dusre teacher ki diary — chahe subject/class milta bhi ho —
+     kabhi nazar nahi aati. Pehle sirf subject+class filter tha,
+     is liye demo teacher ko dusre teachers ki diary bhi aa rahi thi
+     (maslan English/Urdu wale ko Mathematics/Science wali bhi,
+     jab profile/saved list wide thi). */
+  return d.byUser===me.username&&!!sub&&diarySubjects().indexOf(sub)>=0&&diaryClasses().indexOf(+d.cls)>=0}
+ return false}
+function vDiary(){var list=DB.diary.filter(diaryForMe).sort(function(a,b){return b.createdAt-a.createdAt});
+ var dClasses=diaryClasses(),dSubjects=diarySubjects();
+ var form=me.role==="Teacher"?'<div class="card"><h2>Write Diary</h2><label>Class</label><select id="d_cls">'+dClasses.map(function(c){return '<option value="'+c+'"'+(c==me.cls?" selected":"")+'>'+c+'</option>'}).join("")+'</select><label>Subject</label><select id="d_sub">'+dSubjects.map(function(s){return '<option'+(s===me.subject?" selected":"")+'>'+s+'</option>'}).join("")+'</select><label>Diary</label><textarea id="d_text" rows="3"></textarea><label>Picture (optional)</label><br><input type="file" accept="image/*" id="d_pic" onchange="picChosen(this)"><button class="btn" onclick="postDiary()">Send diary</button><p class="muted">Diary removes itself after 24 hours.</p></div>':"";
+ /* v1.40 student diary: bare bare box nahi. Pehle sirf subjects ke
+    naam aate hain (jo jo diary aayi hai), subject dabaye to us
+    subject ki diary khulti hai. Wahi diary homework bhi hai — tick
+    yahin se bhi ho sakta hai, tick teacher ke paas chala jata hai. */
+ if(me.role==="Student"){
+  ensureDiaryHomework();
+  if(!arg){
+   var subs=[];list.forEach(function(d){var sb=canonSubject(d.subject)||d.subject;if(subs.indexOf(sb)<0)subs.push(sb)});
+   subs.sort(function(a,b){return SUBJECTS.indexOf(a)-SUBJECTS.indexOf(b)});
+   return '<div class="card"><h2>Diary</h2>'+(subs.length?subs.map(function(sb){
+    var hw=DB.homework.filter(function(x){return x.diaryId&&x.cls==me.cls&&(canonSubject(x.subject)||x.subject)===sb});
+    var allDone=hw.length&&hw.every(function(x){return hwDone(x,me.username)});
+    return '<div class="row" onclick="go(\'diary\',\''+esc(sb)+'\')"><span><b>'+esc(sb)+'</b></span><span>'+(allDone?'<span class="chip">Done \u2713</span> ':"")+'<b>\u203a</b></span></div>'}).join("")
+    :'<p class="muted">No diary yet.</p>')+'</div>'}
+  var mine=list.filter(function(d){return (canonSubject(d.subject)||d.subject)===arg});
+  return '<div class="card"><h2>'+esc(arg)+' Diary</h2>'+(mine.length?mine.map(function(d){
+   var hw=DB.homework.filter(function(x){return x.diaryId===d.id})[0];
+   var done=hw&&hwDone(hw,me.username);
+   return '<div class="row"><div><div>'+esc(d.text)+'</div><span class="muted">by '+esc(d.by)+'</span>'+(d.img?'<img class="full" src="'+safeImg(d.img)+'"">':"")
+   +(hw?'<div class="muted" style="margin-top:6px">'+(done?"Homework done \u2713":"This is your homework. Do it, then tick it.")+'</div>':"")
+   +'</div>'+(hw?'<button class="tick'+(done?" done":"")+'" onclick="tickHomework(decodeURIComponent(\''+encodeURIComponent(hw.id)+'\'))">'+(done?"\u2713":"")+'</button>':"")+'</div>'}).join("")
+   :'<p class="muted">No diary yet.</p>')+'</div>'}
+ return '<div class="card"><h2>Diary</h2>'+(list.length?list.map(function(d){return '<div class="row"><div><b>Class '+esc(d.cls)+' \u00b7 '+esc(d.subject)+'</b><div>'+esc(d.text)+'</div><span class="muted">by '+esc(d.by)+'</span>'+(d.img?'<img class="full" src="'+safeImg(d.img)+'"">':"")+'</div>'+((me.role==="Teacher"&&d.byUser===me.username)?delBtn('diary',d.id):"")+'</div>'}).join(""):'<p class="muted">No diary yet.</p>')+'</div>'+addSection("diary","Add diary",form)}
+function postDiary(){if(!me||me.role!=="Teacher"||diaryClasses().indexOf(+$("#d_cls").value)<0||diarySubjects().indexOf($("#d_sub").value)<0){toast("You can send diary only for your own classes and subjects");return}
+ var f=$("#d_pic").files[0];var make=function(img){var _d={id:uid(),cls:+$("#d_cls").value,subject:$("#d_sub").value,text:$("#d_text").value.trim(),img:img||null,by:myName(),byUser:me.username,createdAt:Date.now(),updatedAt:Date.now()};DB.diary.push(_d);ensureDiaryHomework();delete pendingPics.d_pic;resetFields({d_text:""});addOpen.diary=false;save();toast("Diary sent")};
+ if(!$("#d_text").value.trim()&&!f&&!pendingPics.d_pic){toast("Write diary or add picture");return}
+ if(f)readPic(f,make);else make(pendingPics.d_pic||null)}
+function delItem(k,id){if(isOwner())return;if(k==="leaves"){var _l=DB.leaves.filter(function(x){return x.id===id})[0];if(!_l||_l.status!=="Pending"){toast("Only a pending leave application can be deleted");return}}var key=k+"|"+id;if(confirmDel!==key){confirmDel=key;render();toast("Tap Confirm delete to delete");return}confirmDel="";DB.deleted=DB.deleted||{};DB.deleted[id]=Date.now();DB[k]=DB[k].filter(function(x){return x.id!==id});save();toast("Deleted")}
+var NOTICE_TEMPLATES=[["","Choose a ready template"],["School Holiday (English)","School Holiday|The school will remain closed tomorrow. Classes will start again from the next working day."],["Parent Meeting (English)","Parent Meeting|All parents are requested to come to school on Saturday at 10 AM for the parent meeting."],["Exam Reminder (English)","Exam Reminder|Exams are starting soon. Please complete your revision and bring your admit card."],["School Holiday (Urdu)","اسکول کی چھٹی|کل اسکول بند رہے گا۔ کلاسز اگلے ورکنگ دن سے دوبارہ شروع ہوں گی۔"],["Parent Meeting (Urdu)","والدین کی میٹنگ|تمام والدین سے درخواست ہے کہ ہفتے کو صبح 10 بجے اسکول تشریف لائیں۔"],["Exam Reminder (Urdu)","امتحان کی یاد دہانی|امتحانات جلد شروع ہو رہے ہیں۔ براہ کرم اپنی تیاری مکمل کریں اور ایڈمٹ کارڈ ساتھ لائیں۔"]];
+function useTemplate(v){if(!v)return;var p=v.split("|");$("#n_title").value=p[0];$("#n_text").value=p.slice(1).join("|")}
+function vNotices(){var list=DB.notices.filter(function(n){return me.role!=="Student"||!n.cls||n.cls==me.cls}).slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||b.createdAt-a.createdAt});
+ var form=(me.role==="Principal"||me.role==="Teacher")?'<div class="card"><h2>Post a Notice / Class Announcement</h2><label>Ready template (English / Urdu)</label><select onchange="useTemplate(this.value)">'+NOTICE_TEMPLATES.map(function(t){return '<option value="'+esc(t[1])+'">'+esc(t[0])+'</option>'}).join("")+'</select><label>Send to</label><select id="n_cls"><option value="">All teachers and students</option>'+[1,2,3,4,5,6,7,8,9,10].map(function(c){return '<option value="'+c+'">Class '+c+' only (announcement)</option>'}).join("")+'</select><label>Title</label><input id="n_title"><label>Detail</label><textarea id="n_text" rows="3"></textarea><label>Picture (optional)</label><br><input type="file" accept="image/*" id="n_pic" onchange="picChosen(this)"><label><input type="checkbox" id="n_pin" style="width:auto"> Pin this notice on top (important)</label><button class="btn" onclick="postNotice()">Post notice</button></div>':"";
+ return '<div class="card"><h2>Notices</h2>'+(list.length?list.map(function(n){return '<div class="row"><div>'+(n.pinned?'<span class="chip gold">'+icon("pin","sm")+' Pinned</span> ':"")+(n.cls?'<span class="chip">Class '+esc(n.cls)+' announcement</span> ':"")+'<b>'+esc(n.title)+'</b><div>'+esc(n.text)+'</div><span class="muted">by '+esc(n.by)+'</span>'+(n.img&&Date.now()-n.createdAt<864e5?'<img class="full" src="'+safeImg(n.img)+'"">':"")+'</div><div>'+(me.role==="Principal"||(n.byUser===me.username&&!isOwner())?'<button class="btn btn2 small" onclick="pinNotice(decodeURIComponent(\''+encodeURIComponent(n.id)+'\'))">'+(n.pinned?"Unpin":"Pin")+'</button>'+delBtn('notices',n.id):"")+'</div></div>'}).join(""):'<p class="muted">No notices yet.</p>')+'</div>'+addSection("notices","Add notice",form)}
+function pinNotice(id){if(isOwner())return;var n=DB.notices.filter(function(x){return x.id===id})[0];if(n){n.pinned=!n.pinned;n.updatedAt=Date.now();save()}}
+function postNotice(){if(!me||isOwner()||me.role==="Student")return;var f=$("#n_pic").files[0];var make=function(img){var ttl=$("#n_title").value.trim();DB.notices.push({id:uid(),title:ttl,text:$("#n_text").value.trim(),img:img||null,pinned:$("#n_pin").checked,cls:$("#n_cls").value?+$("#n_cls").value:null,by:myName(),byUser:me.username,createdAt:Date.now(),updatedAt:Date.now()});delete pendingPics.n_pic;resetFields({n_title:"",n_text:"",n_pin:false});addOpen.notices=false;save();toast("Notice posted")};
+ if(!$("#n_title").value.trim()){toast("Write notice title");return}
+ if(f)readPic(f,make);else make(pendingPics.n_pic||null)}
+function studentsOf(cls){return DB.users.filter(function(u){return u.role==="Student"&&u.cls==cls})}
+function vClasses(){if(me.role==="Teacher"){var cs=teacherClasses();
+  if(!cs.length)return '<div class="card"><h2>My Classes</h2><p class="muted">No class is assigned yet. Please ask the school office.</p></div>';
+  return '<div class="card"><h2>My Classes</h2><p class="muted">Classes assigned by the school office.</p>'
+  +cs.map(function(c){return '<div class="row" onclick="go(\'classDetail\','+c+')"><span><b>Class '+c+'</b></span><span class="muted">'+studentsOf(c).length+' students \›</span></div>'}).join("")+'</div>'}
+ return '<div class="card"><h2>Classes</h2>'+[1,2,3,4,5,6,7,8,9,10].map(function(c){return '<div class="row" onclick="go(\'classDetail\','+c+')"><span><b>Class '+c+'</b></span><span class="muted">'+studentsOf(c).length+' students \›</span></div>'}).join("")+'</div>'}
+
+function vClassDetail(cls){if(me.role==="Teacher"&&!teachesCls(cls))return '<div class="card"><h2>My Classes</h2><p class="muted">This is not your assigned class.</p><button class="btn" onclick="go(\'classes\')">Open my classes</button></div>';var st=studentsOf(cls);
+ if(isOwner()){var rec=DB.attendance[today()+"|"+cls]||{};var pr=st.filter(function(s){return rec[s.username]==="P"}).length,ab=st.filter(function(s){return rec[s.username]==="A"}).length;
+  return '<div class="card"><h2>Class '+cls+'</h2><p class="muted">Today: '+pr+' present \u00b7 '+ab+' absent \u00b7 '+(st.length-pr-ab)+' not marked yet</p>'
+  +(st.length?st.map(function(s){var stt=rec[s.username];return '<div class="row" onclick="go(\'studentDetail\',\''+s.username+'\')"><span style="display:flex;align-items:center;gap:12px">'+picHtml(s.username)+'<b>'+esc(prof(s.username).name||s.name)+'</b></span>'+(stt==="P"?'<span class="chip">Present</span>':stt==="A"?'<span class="chip red">Absent</span>':'<span class="chip gold">Not marked</span>')+'</div>'}).join(""):'<p class="muted">No students in this class yet.</p>')+'</div>'}
+ if(isBoss())return '<div class="card"><h2>Class '+cls+'</h2>'+(st.length?st.map(function(s){return personRow(s,"studentDetail")}).join(""):'<p class="muted">No students in this class yet.</p>')+'</div>';
+ return '<div class="card"><h2>Class '+cls+'</h2>'+(me.role==="Teacher"?'<button class="btn" onclick="go(\'attendance\','+cls+')">Mark Attendance</button>':"")
+ +(st.length?st.map(function(s){var t=attTotals(s.username);
+ return '<div class="row" onclick="go(\'studentDetail\',\''+s.username+'\')"><span><b>'+esc(s.name)+'</b><div class="muted">@'+esc(s.username)+'</div></span><span class="chip">'+(t.pct==null?"--":t.pct+"% present")+'</span></div>'}).join(""):'<p class="muted">No students in this class yet.</p>')+'</div>'}
+function attRowHtml(s,cls,rec){return '<div class="attRow" data-user="'+esc(s.username)+'"><span class="attName">'+esc(s.name)+'</span><span class="attBtns"><button type="button" class="attBtn attP'+(rec[s.username]==="P"?" on":"")+'" aria-pressed="'+(rec[s.username]==="P")+'" onclick="markAtt('+cls+',\''+s.username+'\',\'P\',this)">Present</button><button type="button" class="attBtn attA'+(rec[s.username]==="A"?" on":"")+'" aria-pressed="'+(rec[s.username]==="A")+'" onclick="markAtt('+cls+',\''+s.username+'\',\'A\',this)">Absent</button></span></div>'}
+function vAttendance(cls){if(me.role==="Teacher"&&!teachesCls(cls))return '<div class="card"><h2>Attendance</h2><p class="muted">This is not your assigned class.</p><button class="btn" onclick="go(\'classes\')">Open my classes</button></div>';var key=today()+"|"+cls,rec=DB.attendance[key]||{},st=studentsOf(cls);
+ var left=st.filter(function(s){return rec[s.username]!=="P"&&rec[s.username]!=="A"});
+ var done=st.filter(function(s){return rec[s.username]==="P"||rec[s.username]==="A"});
+ if(!st.length)return '<div class="card"><h2>Attendance · Class '+cls+'</h2><p class="muted">'+today()+'</p><p class="muted">No students.</p></div>';
+ return '<div class="card"><h2>Attendance · Class '+cls+'</h2><p class="muted">'+today()+'</p>'
+ +'<p class="muted" id="attLeft">'+(left.length?left.length+' left to mark':'')+'</p>'
+ +'<div id="attList">'+left.map(function(s){return attRowHtml(s,cls,rec)}).join("")+'</div>'
+ +'<div class="attAllDone" id="attAllDone"'+(left.length?' style="display:none"':'')+'>All marked</div></div>'
+ +'<div class="card"><h3>Marked (<span id="attMarkedCount">'+done.length+'</span>)</h3>'
+ +'<p class="muted">Tap Present or Absent here to change a marked student.</p>'
+ +'<div id="attMarkedList">'+(done.length?done.map(function(s){return attRowHtml(s,cls,rec)}).join(""):'<p class="muted" id="attMarkedEmpty">No one marked yet.</p>')+'</div></div>'}
+function attOutbox(){try{return JSON.parse(localStorage.getItem("pro_att_outbox")||"{}")}catch(e){return{}}}
+function attOutboxPut(key,u,st){if(!me)return;var o=attOutbox();o[me.username]=o[me.username]||{};
+ o[me.username][key+"|"+u]=st;try{localStorage.setItem("pro_att_outbox",JSON.stringify(o))}catch(e){}}
+function attOutboxApply(){if(!me)return 0;var o=(attOutbox()[me.username]||{}),n=0;
+ Object.keys(o).forEach(function(k){var p=k.split("|");if(p.length!==3)return;
+  var key=p[0]+"|"+p[1];DB.attendance[key]=DB.attendance[key]||{};
+  if(DB.attendance[key][p[2]]!==o[k]){DB.attendance[key][p[2]]=o[k];n++}});return n}
+function attOutboxClear(){if(!me)return;var o=attOutbox();delete o[me.username];
+ try{localStorage.setItem("pro_att_outbox",JSON.stringify(o))}catch(e){}}
+var attSaveTimer=null;
+function markAtt(cls,u,st,btn){if(!me||me.role!=="Teacher"){toast("Only the class teacher marks attendance");return}if(!teachesCls(cls)){toast("This is not your assigned class");return}
+ var stu=userByName(u);if(!stu||stu.role!=="Student"||+stu.cls!==+cls){toast("This student is not in this class");return}
+ var key=today()+"|"+cls;DB.attendance[key]=DB.attendance[key]||{};DB.attendance[key][u]=st;attOutboxPut(key,u,st);
+ /* v1.16/v1.17: poori screen dobara mat banao (black flash/lag) — sirf isi
+    row ke button ka rang badlo, aur agar bachcha upar wali list mein hai to
+    usi row ko utha kar neeche Marked mein rakh do. Marked se dobara dabane
+    par row wahi rehti hai, sirf Present/Absent badal jata hai. */
+ if(btn&&btn.parentElement){var bs=btn.parentElement.querySelectorAll(".attBtn");
+  bs.forEach(function(b){var on=b===btn;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  var row=btn.closest?btn.closest(".attRow"):null,list=document.getElementById("attList"),marked=document.getElementById("attMarkedList");
+  if(row&&list&&marked&&row.parentElement===list){
+   var empty=document.getElementById("attMarkedEmpty");if(empty)empty.remove();
+   marked.appendChild(row);
+   var left=list.querySelectorAll(".attRow").length;
+   var leftEl=document.getElementById("attLeft");if(leftEl)leftEl.textContent=left?left+" left to mark":"";
+   var allEl=document.getElementById("attAllDone");if(allEl)allEl.style.display=left?"none":"";
+   var cnt=document.getElementById("attMarkedCount");if(cnt)cnt.textContent=marked.querySelectorAll(".attRow").length;}}
+ /* Cloud save thoda ruk kar ek saath, taake har tap par network na lage. */
+ if(attSaveTimer)clearTimeout(attSaveTimer);
+ attSaveTimer=setTimeout(function(){attSaveTimer=null;save(true)},500)}
+function vStudentDetail(u){var s=userByName(u);if(!s)return '<div class="card">Student not found.</div>';
+ var t=attTotals(u),res=DB.results[u]||{};
+ var cal=calendarHtml(function(ds){var r=DB.attendance[ds+"|"+s.cls]||{};return r[u]});
+ return '<div class="card center">'+picHtml(u,"bigpic")+'<h2>'+esc(s.name)+'</h2><span class="chip">Class '+esc(s.cls)+' · @'+esc(u)+'</span>'
+ +'<div class="row"><span>Days present</span><b>'+t.p+'</b></div><div class="row"><span>Days absent</span><b>'+t.a+'</b></div>'
+ +'<div class="row"><span>Present %</span><b>'+(t.pct==null?"--":t.pct+"%")+'</b></div>'
+ +'</div>'
+ +(isOwner()||(me.role!=="Student"&&!isBoss())?"":'<div class="card"><h3>Today\'s Homework</h3>'+(function(){var thw=DB.homework.filter(function(x){return x.cls==s.cls&&hwToday(x)});
+ return thw.length?thw.map(function(x){return '<div class="row"><span><b>'+esc(x.subject)+'</b><div class="muted">'+esc(x.title)+' · by '+esc(x.by)+'</div></span>'+(hwDone(x,u)?'<span class="chip">Done ✓</span>':'<span class="chip red">Not done</span>')+'</div>'}).join(""):'<p class="muted">No homework for today.</p>'})()+'</div>')
+ +'<div class="card"><h3>Attendance Calendar</h3>'+cal+'</div>'
+ +(me.role!=="Student"?'<button class="btn" onclick="go(\'result\',\''+u+'\')">Result Card</button>':"")
+ +(isBoss()?'<button class="btn btn2" onclick="go(\'weeklyReport\',\''+u+'\')">Weekly Report</button>':"")}
+function vHomework(){ensureDiaryHomework();
+ /* v1.40: student jo homework kar le aur tick kare, wo homework
+    option se hat jata hai, agla aa jata hai. Jab saari diary/
+    homework ho jaye to "Well done" likha aata hai. Tick ka record
+    peeche rehta hai taake teacher Homework Check mein waqt ke saath
+    dekh sake. Teacher/principal yahan nahi aate (render rokta hai);
+    teacher ke paas sirf Homework Check option hai, principal ke
+    paas homework ka koi option nahi. */
+ var pend=hwPending();
+ var doneToday=DB.homework.filter(function(x){return x.cls==me.cls&&hwDone(x,me.username)&&(x.diaryId?DB.diary.some(function(d){return d.id===x.diaryId}):hwToday(x))}).length;
+ if(!pend.length){
+  if(doneToday)return '<div class="card center"><h2>Well done, you completed your task today</h2><p class="muted">All diary homework is done.</p></div>';
+  return '<div class="card"><h2>Homework</h2><p class="muted">No homework yet.</p></div>'}
+ return '<div class="card"><h2>Homework</h2><p class="muted">'+pend.length+' left to do. Tick it when it is done.</p>'
+ +pend.map(function(x){
+  return '<div class="row"><div><b>'+esc(x.subject)+'</b><div>'+esc(x.title)+'</div><span class="muted">Class '+esc(x.cls)+' \u00b7 by '+esc(x.by)+'</span></div>'
+  +'<button class="tick" onclick="tickHomework(decodeURIComponent(\''+encodeURIComponent(x.id)+'\'))"></button></div>'}).join("")+'</div>'}
+function vHwCheck(){ensureDiaryHomework();
+ /* v1.40 teacher Homework Check: tick ki notification nahi aati,
+    lekin yahan teacher dekh sakta hai aaj ka homework kis kis
+    student ne kar liya, kis waqt kiya, kis class ke kis student
+    ne kiya — sab nazar aata hai. Sirf apni di hui diary/homework. */
+ var list=DB.homework.filter(function(x){return (x.byUser===me.username)&&(x.diaryId?DB.diary.some(function(d){return d.id===x.diaryId}):hwToday(x))})
+  .sort(function(a,b){return (+a.cls-+b.cls)||String(a.subject).localeCompare(String(b.subject))||b.createdAt-a.createdAt});
+ if(!list.length)return '<div class="card"><h2>Homework Check</h2><p class="muted">No homework for today yet. Send diary and it becomes homework.</p></div>';
+ return '<div class="card"><h2>Homework Check</h2><p class="muted">Today\'s homework — who did it and at what time.</p>'
+ +list.map(function(x){var st=studentsOf(x.cls);
+  var dn=st.filter(function(s2){return hwDone(x,s2.username)})
+   .sort(function(a,b){return (+(x.done||{})[a.username]||0)-(+(x.done||{})[b.username]||0)});
+  var nd=st.filter(function(s2){return !hwDone(x,s2.username)});
+  return '<div style="padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25)">'
+  +'<div class="row" style="border:0;padding:0"><span><b>Class '+esc(x.cls)+' \u00b7 '+esc(x.subject)+'</b><div class="muted">'+esc(x.title)+'</div></span>'
+  +'<span class="chip'+(nd.length?" gold":"")+'">'+dn.length+'/'+st.length+' done</span></div>'
+  +dn.map(function(s2){var at=fmtClock((x.done||{})[s2.username]);
+    return '<div class="row"><span><b>'+esc(s2.name)+'</b> <span class="muted">Class '+esc(s2.cls)+'</span></span><span class="chip">Done \u2713'+(at?" \u00b7 "+at:"")+'</span></div>'}).join("")
+  +nd.map(function(s2){return '<div class="row"><span><b>'+esc(s2.name)+'</b> <span class="muted">Class '+esc(s2.cls)+'</span></span><span class="chip red">Not done</span></div>'}).join("")
+  +(st.length?"":'<p class="muted">No students in Class '+esc(x.cls)+' yet.</p>')
+  +'</div>'}).join("")+'</div>'}
+function postHomework(){if(!$("#h_title").value.trim()){toast("Write homework");return}
+ DB.homework.push({id:uid(),cls:+$("#h_cls").value,subject:$("#h_sub").value,title:$("#h_title").value.trim(),due:$("#h_due").value,by:myName(),byUser:me.username,done:{},undone:{},createdAt:Date.now(),updatedAt:Date.now()});resetFields({h_title:"",h_due:today()});addOpen.homework=false;save();toast("Homework given")}
+function tickHomework(id){var x=DB.homework.filter(function(h){return h.id===id})[0];if(!x)return;x.done=x.done||{};x.undone=x.undone||{};
+ if(x.done[me.username]){delete x.done[me.username];x.undone[me.username]=Date.now();toast("Homework unticked")}
+ else{x.done[me.username]=Date.now();delete x.undone[me.username];toast("Homework done ✓")}
+ x.updatedAt=Date.now();save()}
+function vLeaves(){var list=DB.leaves.filter(function(l){return isBoss()||l.byUser===me.username}).sort(function(a,b){return b.createdAt-a.createdAt});
+ var form=!isBoss()?'<div class="card"><h2>Leave Application</h2><label>From</label><input type="date" id="l_from" value="'+today()+'"><label>To</label><input type="date" id="l_to" value="'+today()+'"><label>Reason</label><textarea id="l_reason" rows="2"></textarea><button class="btn" onclick="postLeave()">Send application</button></div>':"";
+ return '<div class="card"><h2>'+(isBoss()?"Leave Approvals":"My Leave Applications")+'</h2>'
+ +(list.length?list.map(function(l){var _u=userByName(l.byUser)||{};return '<div class="row"><div><b>'+esc(_u.name||l.byUser)+'</b> <span class="muted">('+esc(_u.role||"")+')</span><div>'+esc(l.from)+' to '+esc(l.to)+'</div><div class="muted">'+esc(l.reason)+'</div></div><div><span class="chip '+(l.status==="Approved"?"":l.status==="Rejected"?"red":"gold")+'">'+esc(l.status)+'</span>'
+ +(isBoss()&&l.status==="Pending"?'<div><button class="btn small" onclick="decideLeave(decodeURIComponent(\''+encodeURIComponent(l.id)+'\'),\'Approved\')">Approve</button><button class="btn btnRed small" onclick="decideLeave(decodeURIComponent(\''+encodeURIComponent(l.id)+'\'),\'Rejected\')">Reject</button></div>':"")+(l.byUser===me.username&&l.status==="Pending"?'<div>'+delBtn('leaves',l.id)+'</div>':"")+'</div></div>'}).join(""):'<p class="muted">No applications yet.</p>')+'</div>'+addSection("leaves","Add leave application",form)}
+function postLeave(){if(!me||isBoss())return;if(!$("#l_reason").value.trim()){toast("Write reason");return}
+ DB.leaves.push({id:uid(),byUser:me.username,name:myName(),role:me.role,from:$("#l_from").value,to:$("#l_to").value,reason:$("#l_reason").value.trim(),status:"Pending",createdAt:Date.now(),updatedAt:Date.now()});resetFields({l_reason:"",l_from:today(),l_to:today()});addOpen.leaves=false;save();toast("Application sent")}
+function decideLeave(id,st){if(!me||me.role!=="Principal")return;var l=DB.leaves.filter(function(x){return x.id===id})[0];if(l){l.status=st;l.updatedAt=Date.now();save();toast("Leave "+st)}}
+function vEvents(){var list=DB.events.slice().sort(function(a,b){return a.date<b.date?-1:1});
+ var form=(me.role==="Principal"||me.role==="Teacher")?'<div class="card"><h2>Add Event</h2><label>Event name</label><input id="e_title" placeholder="e.g. Sports Day"><label>Date</label><input type="date" id="e_date" value="'+today()+'"><label>Detail</label><input id="e_detail"><button class="btn" onclick="postEvent()">Add event</button></div>':"";
+ return '<div class="card"><h2>School Events</h2>'+(list.length?list.map(function(e){return '<div class="row"><div><b>'+esc(e.title)+'</b><div class="muted">'+esc(e.date)+' · '+esc(e.detail||"")+'</div></div>'+(e.date>=today()?'<span class="chip">Coming</span>':'<span class="chip gold">Done</span>')+((me.role==="Principal"||(e.byUser===me.username&&!isOwner()))?delBtn('events',e.id):"")+'</div>'}).join(""):'<p class="muted">No events yet.</p>')+'</div>'+addSection("events","Add event",form)}
+function postEvent(){if(!me||isOwner()||me.role==="Student")return;if(!$("#e_title").value.trim()){toast("Write event name");return}
+ DB.events.push({id:uid(),title:$("#e_title").value.trim(),date:$("#e_date").value,detail:$("#e_detail").value.trim(),by:myName(),byUser:me.username,createdAt:Date.now(),updatedAt:Date.now()});resetFields({e_title:"",e_detail:"",e_date:today()});addOpen.events=false;save();toast("Event added")}
+function vResult(u){var s=userByName(u)||me,r=DB.results[u]||{};
+ /* v1.41 report card sirf picture: teacher likhne wala koi option
+    nahi, sirf report card ki ek picture bhejta hai (per student).
+    Student My Result khole to wohi picture nazar aati hai. v1.42:
+    teacher picture Replace bhi kar sakta hai aur confirm ke saath
+    Delete bhi; delete ke baad student ko picture nahi aati aur
+    tombstone purani cloud copy ko wapas nahi aane deta. Purane marks data
+    mein rehte hain (weekly report ke hisaab ke liye), screen par
+    likhne/graph wala option nahi hai. */
+ var hasPic=!!r.img;
+ var form=me.role==="Teacher"?'<div class="card"><h3>'+(hasPic?"Replace report card":"Add report card")+'</h3><p class="muted">Send only the report card picture for '+esc(s.name)+'.</p><label>Report card picture</label><br><input type="file" accept="image/*" id="r_pic" onchange="picChosen(this)"><button class="btn" onclick="saveResult(\''+u+'\')">'+(hasPic?"Replace picture":"Send picture")+'</button></div>':"";
+ var delKey="resultpic|"+u;
+ var teacherBtns=(me.role==="Teacher"&&hasPic)?'<div style="margin-top:10px"><button class="btn small" onclick="openResultReplace()">Replace picture</button> <button class="btn btnRed small" onclick="deleteResultPic(\''+u+'\')">'+(confirmDel===delKey?"Confirm delete?":"Delete picture")+'</button></div>':"";
+ return '<div class="card center"><h2>'+(me.role==="Student"?"My Result":"Report Card")+'</h2><p><b>'+esc(s.name)+'</b> \u00b7 Class '+(s.cls||"")+'</p>'
+ +(hasPic?'<img class="full" src="'+safeImg(r.img)+'"">':'<p class="muted">No report card picture yet.</p>')+teacherBtns+'</div>'
+ +addSection("result",hasPic?"Replace report card picture":"Add report card picture",form)}
+function openResultReplace(){addOpen.result=true;render()}
+function saveResult(u){if(!me||me.role!=="Teacher")return;var _st=userByName(u);if(!_st||!teachesCls(_st.cls)){toast("This is not your assigned class");return}var f=$("#r_pic").files[0];
+ var make=function(img){if(!img){toast("Choose report card picture first");return}
+  var r=DB.results[u]||{};var hadPic=!!r.img;r.img=img;r.imgBy=me.username;r.imgAt=Date.now();r.updatedAt=Date.now();delete r.imgDeletedAt;
+  DB.deleted=DB.deleted||{};delete DB.deleted["resultpic:"+u];
+  DB.results[u]=r;delete pendingPics.r_pic;addOpen.result=false;save();toast(hadPic?"Report card picture replaced":"Report card picture sent")};
+ if(f)readPic(f,make);else make(pendingPics.r_pic||null)}
+function deleteResultPic(u){if(!me||me.role!=="Teacher")return;var _st=userByName(u);if(!_st||!teachesCls(_st.cls)){toast("This is not your assigned class");return}
+ var r=DB.results[u];if(!r||!r.img)return;
+ var delKey="resultpic|"+u;
+ if(confirmDel!==delKey){confirmDel=delKey;render();toast("Tap Confirm delete to delete");return}
+ confirmDel="";var now=Date.now();
+ DB.deleted=DB.deleted||{};DB.deleted["resultpic:"+u]=now;
+ r.img=null;r.imgDeletedAt=now;r.updatedAt=now;DB.results[u]=r;
+ delete pendingPics.r_pic;addOpen.result=false;save();toast("Report card picture deleted")}
+function vComplaints(){var list=DB.complaints.filter(function(c){return isBoss()||c.byUser===me.username}).sort(function(a,b){return b.createdAt-a.createdAt});
+ var aboutSel=me.role==="Teacher"?'<label>Complaint about student (optional)</label><select id="c_about"><option value="">Not about a student</option>'+DB.users.filter(function(x){return x.role==="Student"}).sort(function(a,b){return (+a.cls-+b.cls)||String(a.name).localeCompare(String(b.name))}).map(function(x){return '<option value="'+esc(x.username)+'">'+esc(x.name)+' \u00b7 Class '+esc(x.cls)+'</option>'}).join("")+'</select>':"";
+ var form=!isBoss()?'<div class="card"><h2>Write Complaint</h2><textarea id="c_text" rows="3" placeholder="Write your complaint"></textarea>'+aboutSel+'<label>Picture (optional)</label><br><input type="file" accept="image/*" id="c_pic" onchange="picChosen(this)"><button class="btn" onclick="postComplaint()">Send complaint</button></div>':"";
+ return '<div class="card"><h2>Complaints</h2>'+(list.length?list.map(function(c){return '<div class="row"><div><b>'+esc(c.by)+'</b>'+(c.aboutName?'<div class="muted">About: '+esc(c.aboutName)+'</div>':"")+'<div>'+esc(c.text)+'</div>'+(c.img&&Date.now()-c.createdAt<864e5?'<img class="full" src="'+safeImg(c.img)+'"">':"")+'</div>'+((me.role==="Principal"||(c.byUser===me.username&&!isOwner()))?delBtn('complaints',c.id):"")+'</div>'}).join(""):'<p class="muted">No complaints.</p>')+'</div>'+addSection("complaints","Add complaint",form)}
+function postComplaint(){if(!me||isBoss())return;var f=$("#c_pic").files[0];var make=function(img){var aboutEl=$("#c_about"),about=aboutEl?aboutEl.value:"";
+ DB.complaints.push({id:uid(),text:$("#c_text").value.trim(),img:img||null,by:myName(),byUser:me.username,aboutUser:about||null,aboutName:about?hwName(about):null,createdAt:Date.now(),updatedAt:Date.now()});delete pendingPics.c_pic;resetFields({c_text:""});if(aboutEl)aboutEl.value="";addOpen.complaints=false;save();toast("Complaint sent")};
+ if(!$("#c_text").value.trim()&&!f&&!pendingPics.c_pic){toast("Write complaint");return}if(f)readPic(f,make);else make(pendingPics.c_pic||null)}
+function vPicture(type){var _pp=String(type||"timetable").split("|");type=_pp[0];var cls=+(_pp[1]||me.cls||1);if(cls<1||cls>10)cls=1;var key=cls+"_"+type,p=DB.pictures[key]||{};
+ var title=type==="timetable"?"Timetable":"Date Sheet";
+ var form=me.role==="Teacher"?'<div class="card"><h3>Upload '+title+'</h3><label>Class</label><select id="p_cls">'+teacherClasses().map(function(c){return '<option'+(c==cls?" selected":"")+'>'+c+'</option>'}).join("")+'</select><label>Write here</label><textarea id="p_text" rows="3">'+esc(p.text||"")+'</textarea><label>Picture (optional)</label><br><input type="file" accept="image/*" id="p_pic" onchange="picChosen(this)"><button class="btn" onclick="savePicture(\''+type+'\')">Save</button><p class="muted">'+(type==="timetable"?"Timetable picture stays until replaced.":"Date sheet picture removes after 24 hours, text stays.")+'</p></div>':"";
+ var canDel=me.role==="Teacher"&&teachesCls(cls)&&(p.text||p.img)&&(!p.byUser||p.byUser===me.username);
+ var delKey="picture|"+key;
+ var del=canDel?'<button class="btn btnRed" onclick="deletePicture(\''+type+'\','+cls+')">'+(confirmDel===delKey?"Confirm delete?":"Delete "+title.toLowerCase())+'</button>':"";
+ return '<div class="card"><h2>'+title+' · Class '+cls+'</h2>'+(isBoss()?'<label>Class</label><select onchange="go(\'picture\',\''+type+'|\'+this.value)">'+[1,2,3,4,5,6,7,8,9,10].map(function(c){return '<option value="'+c+'"'+(c===cls?' selected':'')+'>Class '+c+'</option>'}).join('')+'</select>':"")+(p.text?'<p style="white-space:pre-wrap">'+esc(p.text)+'</p>':'<p class="muted">Nothing uploaded yet.</p>')+(p.img?'<img class="full" src="'+safeImg(p.img)+'"">':"")+del+'</div>'+addSection("picture","Add / update "+title.toLowerCase(),form)}
+function savePicture(type){var f=$("#p_pic").files[0],cls=+$("#p_cls").value;if(!me||me.role!=="Teacher"||!teachesCls(cls)){toast("This is not your assigned class");return}var make=function(img){var key=cls+"_"+type,old=DB.pictures[key]||{};
+ DB.pictures[key]={text:$("#p_text").value.trim(),img:img||old.img||null,by:myName(),byUser:me.username,updatedAt:Date.now(),expiresAt:type==="datesheet"?Date.now()+864e5:null};
+ if(DB.deleted)delete DB.deleted["picture:"+key];
+ delete pendingPics.p_pic;addOpen.picture=false;save();toast("Saved")};if(f)readPic(f,make);else make(pendingPics.p_pic||null)}
+function deletePicture(type,cls){if(!me||me.role!=="Teacher")return;
+ if(type!=="timetable"&&type!=="datesheet")return;
+ cls=+cls;if(!(cls>=1&&cls<=10)||!teachesCls(cls)){toast("This is not your assigned class");return}
+ var key=cls+"_"+type,p=DB.pictures[key];
+ if(!p||(!p.text&&!p.img))return;
+ if(p.byUser&&p.byUser!==me.username&&me.role!=="Principal"){toast("Only the teacher who uploaded it can delete it");return}
+ var delKey="picture|"+key;
+ if(confirmDel!==delKey){confirmDel=delKey;render();toast("Tap Confirm delete to delete");return}
+ confirmDel="";DB.deleted=DB.deleted||{};DB.deleted["picture:"+key]=Date.now();
+ delete DB.pictures[key];addOpen.picture=false;save();
+ toast(type==="timetable"?"Timetable deleted":"Date sheet deleted")}
+function vTT(){var days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+ var my=DB.tt[me.username]||{};
+ var form=me.role==="Teacher"?'<div class="card"><h3>Set My Timetable</h3><label>Day</label><select id="tt_day">'+days.map(function(d){return '<option>'+d+'</option>'}).join("")+'</select><label>Periods (one per line)</label><textarea id="tt_text" rows="5" placeholder="8:00 Class 9 Computer&#10;9:00 Class 10 Computer"></textarea><button class="btn" onclick="saveTT()">Save day</button></div>':"";
+ return '<div class="card"><h2>My Timetable</h2>'+days.map(function(d){return '<div class="row"><div><b>'+d+'</b><div style="white-space:pre-wrap" class="muted">'+esc(my[d]||"No periods")+'</div></div></div>'}).join("")+'</div>'+addSection("tt","Add / update timetable",form)}
+function saveTT(){DB.tt[me.username]=DB.tt[me.username]||{};DB.tt[me.username][$("#tt_day").value]=$("#tt_text").value.trim();addOpen.tt=false;save();toast("Timetable saved")}
+function vAttCheck(){return '<div class="card"><h2>Attendance Check</h2><div class="grid">'+tile("classes","Students","Class by class")+tile("teachers","Teachers","Subject / class wise")+'</div></div>'}
+function vTeachers(){var ts=DB.users.filter(function(u){return u.role==="Teacher"&&(!arg||profSubjects(prof(u.username),u.subject).indexOf(arg)>=0)});
+ var head='<div class="card"><h2>Teachers</h2><label>Subject wise</label><select id="t_sub" onchange="go(\'teachers\',this.value)"><option value=""'+(!arg?" selected":"")+'>All subjects</option>'+SUBJECTS.map(function(s){return '<option'+(s===arg?" selected":"")+'>'+s+'</option>'}).join("")+'</select>';
+ if(isBoss())return head+'<div id="t_list">'+(ts.length?ts.map(function(t){return personRow(t,"teacherDetail")}).join(""):'<p class="muted">No teachers yet.</p>')+'</div></div>';
+ return head
+ +'<div id="t_list">'+ts.map(function(t){var p=prof(t.username),days=Object.keys(DB.punch[t.username]||{}).filter(function(d){return DB.punch[t.username][d].in}).length;
+ return '<div class="row"><div><b>'+esc(p.name||t.name)+'</b><div class="muted">'+esc(subjectsText(p,t.subject))+(classesText(t)?" · Teaches "+classesText(t):"")+(t.classTeacher?" · Class "+esc(t.classTeacher)+" class teacher":"")+'</div></div><span class="chip">'+days+' days present</span></div>'}).join("")+'</div></div>'}
+function vTeacherDetail(u){var t=userByName(u);if(!t||t.role!=="Teacher")return '<div class="card">Teacher not found.</div>';
+ var p=prof(u),pun=DB.punch[u]||{},days=Object.keys(pun).filter(function(d){return pun[d].in}).sort().reverse();
+ var cal=calendarHtml(function(ds){var r=pun[ds]||{};return r.in?"P":null});
+ function row(label,val){return val?'<div class="row"><span class="muted">'+label+'</span><b>'+esc(val)+'</b></div>':""}
+ return '<div class="card center">'+picHtml(u,"bigpic")+'<h2>'+esc(p.name||t.name)+'</h2>'
+ +'<span class="chip">Teacher'+(subjectsText(p,t.subject)?" · "+esc(subjectsText(p,t.subject)):"")+(p.classTeacher?" · Class "+esc(p.classTeacher)+" class teacher":"")+'</span></div>'
+ +'<div class="card"><h3>Teacher Information</h3>'
+ +row("Father name",p.father)+row("Education",p.education)+row("Phone",p.phone)+row("City",p.city)+row("Address",p.address)
+ +row("Subjects",subjectsText(p,t.subject))+row("Classes taught",classesText(t))+row("Class teacher",t.classTeacher?"Class "+t.classTeacher:"")
+ +'<div class="row"><span class="muted">Days present</span><b>'+days.length+'</b></div>'
+ +(!p.done?'<p class="muted">This teacher has not filled the first-login details yet.</p>':"")+'</div>'
+ +'<div class="card"><h3>Punch Attendance Calendar</h3>'+cal+'</div>'
+ +'<div class="card"><h3>Punch History</h3>'+(days.length?days.slice(0,31).map(function(d){return '<div class="row"><span><b>'+esc(d)+'</b></span><span class="muted">In '+esc(pun[d].in||"-")+(pun[d].out?" · Out "+esc(pun[d].out):"")+'</span></div>'}).join(""):'<p class="muted">No punch record yet.</p>')+'</div>'}
+function vSearch(){return '<div class="card"><h2>Search</h2><label>Name, username, class or subject</label><input id="q" placeholder="e.g. Ali, Class 9, Computer" oninput="doSearch()"><div id="q_out"><p class="muted">Type to search '+(me.role==="Student"?"teachers":"students and teachers")+'.</p></div></div>'}
+function doSearch(){var q=$("#q").value.trim().toLowerCase(),out=$("#q_out");if(!q){out.innerHTML='<p class="muted">Type to search.</p>';return}
+ var list=DB.users.filter(function(u){if(me.role==="Student"&&u.role!=="Teacher")return false;
+  var p=prof(u.username),hay=(u.name+" "+u.username+" "+u.role+" class "+(u.cls||u.classTeacher||"")+" "+subjectsText(p,u.subject)+" "+classesText(u)).toLowerCase();
+  return hay.indexOf(q)>=0});
+ out.innerHTML=list.length?list.map(function(u){var p=prof(u.username);
+  var click=u.role==="Student"&&me.role!=="Student"?' onclick="go(\'studentDetail\',\''+u.username+'\')"':(u.role==="Teacher"&&isBoss()?' onclick="go(\'teacherDetail\',\''+u.username+'\')"':"");
+  return '<div class="row"'+click+'><span><b>'+esc(p.name||u.name)+'</b><div class="muted">@'+esc(u.username)+' · '+u.role+(u.cls?" · Class "+u.cls:"")+(subjectsText(p,u.subject)?" · "+esc(subjectsText(p,u.subject)):"")+'</div></span><b>›</b></div>'}).join(""):'<p class="muted">No one found.</p>'}
+function dobOf(u){return (prof(u.username).dob)||u.dob||null}
+function vBirthdays(){var now=new Date(),md=function(d){return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ var inDays=function(dob){var p=dob.slice(5),best=999;for(var i=0;i<8;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(md(d)===p)best=i}return best};
+ var list=DB.users.map(function(u){var dob=dobOf(u);return dob?{u:u,dob:dob,days:inDays(dob)}:null}).filter(function(x){return x&&x.days<8}).sort(function(a,b){return a.days-b.days});
+ return '<div class="card"><h2>Birthdays</h2>'+(list.length?list.map(function(x){return '<div class="row"><span><b>'+esc(prof(x.u.username).name||x.u.name)+'</b><div class="muted">'+x.u.role+(x.u.cls?" · Class "+x.u.cls:"")+' · '+esc(x.dob)+'</div></span>'+(x.days===0?'<span class="chip gold">'+icon("cake","sm")+' Today</span>':'<span class="chip">in '+x.days+' day'+(x.days>1?"s":"")+'</span>')+'</div>'}).join(""):'<p class="muted">No birthdays today or in the next 7 days. Date of birth is added from the panel or first-login details.</p>')+'</div>'}
+/* v1.41 weekly report + Top Students sirf principal ke liye.
+   Har haftay (Monday se Sunday) student ke saare data se poora
+   weekly report card banta hai: attendance percentage, homework
+   kitna kiya, result marks, aur complaint thi to percentage par
+   theek thaak farq (har complaint par -10, zyada se zyada -30).
+   Usi percentage se Top Students bante hain. Naya hafta shuru hote
+   hi hisaab khud reset ho jata hai (sirf is haftay ka data gina
+   jata hai). Picture se marks parhna (OCR) free offline pakka nahi
+   hota, is liye percentage app ke data se banti hai; report card
+   picture sirf dikhane ke liye hai. Teacher aur student ko Top
+   Students / weekly detail nazar nahi aati. */
+function weekRange(){var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var dow=(d.getDay()+6)%7; /* Monday = 0 */
+ var start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);
+ var end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+7);
+ var ds=function(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+ return{start:start,end:end,startStr:ds(start),endStr:ds(new Date(end.getFullYear(),end.getMonth(),end.getDate()-1))}}
+function weeklyReport(u){var s=userByName(u);if(!s)return null;var w=weekRange();
+ var p=0,a=0;Object.keys(DB.attendance||{}).forEach(function(k){
+  var date=k.slice(0,10);if(date<w.startStr||date>w.endStr)return;
+  var st=(DB.attendance[k]||{})[u];if(st==="P")p++;else if(st==="A")a++});
+ var attPct=(p+a)?Math.round(p*100/(p+a)):null;
+ var hwList=(DB.homework||[]).filter(function(x){return x.cls==s.cls&&(x.createdAt||0)>=w.start.getTime()&&(x.createdAt||0)<w.end.getTime()});
+ var hwDoneN=hwList.filter(function(x){return hwDone(x,u)}).length;
+ var hwPct=hwList.length?Math.round(hwDoneN*100/hwList.length):null;
+ var r=DB.results[u]||{},marks=r.marks||{},keys=Object.keys(marks);
+ var marksAvg=(keys.length&&(r.updatedAt||0)>=w.start.getTime()&&(r.updatedAt||0)<w.end.getTime())
+  ?Math.round(keys.reduce(function(t,k){return t+(+marks[k]||0)},0)/keys.length):null;
+ var complaints=(DB.complaints||[]).filter(function(c){return c.aboutUser===u&&(c.createdAt||0)>=w.start.getTime()&&(c.createdAt||0)<w.end.getTime()});
+ var penalty=Math.min(30,complaints.length*10);
+ var parts=[];if(attPct!=null)parts.push([attPct,40]);if(hwPct!=null)parts.push([hwPct,40]);if(marksAvg!=null)parts.push([marksAvg,20]);
+ var overall=null;
+ if(parts.length){var tw=parts.reduce(function(t,x){return t+x[1]},0);
+  overall=Math.round(parts.reduce(function(t,x){return t+x[0]*x[1]},0)/tw)-penalty;
+  overall=Math.max(0,Math.min(100,overall))}
+ return{u:s,week:w,present:p,absent:a,attPct:attPct,hwTotal:hwList.length,hwDone:hwDoneN,hwPct:hwPct,
+  marksAvg:marksAvg,complaints:complaints.length,penalty:penalty,overall:overall,img:r.img||null}}
+function vTopStudents(){if(!isBoss())return "";
+ var w=weekRange();
+ var list=DB.users.filter(function(u){return u.role==="Student"}).map(function(u){return weeklyReport(u.username)})
+  .filter(function(x){return x&&x.overall!=null})
+  .sort(function(a,b){return b.overall-a.overall||String(a.u.name).localeCompare(String(b.u.name))}).slice(0,20);
+ return '<div class="card"><h2>Top Students</h2><p class="muted">This week \u00b7 '+w.startStr+' to '+w.endStr+'. Tap a student for the full weekly report.</p>'
+ +(list.length?list.map(function(x,i){
+   return '<div class="row" onclick="go(\'weeklyReport\',\''+x.u.username+'\')"><span><b>'+(i+1)+'. '+esc(prof(x.u.username).name||x.u.name)+'</b>'
+   +'<div class="muted">Class '+x.u.cls
+   +(x.attPct!=null?' \u00b7 Attendance '+x.attPct+'%':"")
+   +(x.hwTotal?' \u00b7 Homework '+x.hwDone+'/'+x.hwTotal:"")
+   +(x.complaints?' \u00b7 Complaints '+x.complaints:"")
+   +'</div></span><span class="chip'+(i<3?" gold":"")+'">'+x.overall+'%</span></div>'}).join("")
+  :'<p class="muted">No weekly data yet this week. Top students will appear after attendance, homework or result marks are added.</p>')+'</div>'}
+function vWeeklyReport(u){if(!isBoss())return "";
+ var x=weeklyReport(u);if(!x)return '<div class="card">Student not found.</div>';
+ function row(label,val){return '<div class="row"><span class="muted">'+label+'</span><b>'+val+'</b></div>'}
+ return '<div class="card center">'+picHtml(u,"bigpic")+'<h2>'+esc(prof(u).name||x.u.name)+'</h2>'
+ +'<span class="chip">Class '+esc(x.u.cls)+' \u00b7 Weekly Report</span>'
+ +'<p class="muted">Week '+x.week.startStr+' to '+x.week.endStr+'</p>'
+ +(x.overall!=null?'<div class="ring" style="background:conic-gradient(#2dd4bf '+x.overall+'%,#223258 0)"><div class="ringInner">'+x.overall+'%</div></div><p class="muted">Weekly percentage</p>'
+  :'<p class="muted">No weekly data yet this week.</p>')+'</div>'
+ +'<div class="card"><h3>This week</h3>'
+ +row("Attendance",x.present+" present \u00b7 "+x.absent+" absent"+(x.attPct!=null?" \u00b7 "+x.attPct+"%":""))
+ +row("Homework",x.hwTotal?(x.hwDone+" of "+x.hwTotal+" done \u00b7 "+x.hwPct+"%"):"No homework this week")
+ +row("Result marks",x.marksAvg!=null?x.marksAvg+"%":"No new result this week")
+ +row("Complaints",x.complaints?x.complaints+" \u00b7 -"+x.penalty+"%":"None")
+ +row("Weekly percentage",x.overall!=null?x.overall+"%":"--")
+ +'<p class="muted">Attendance and homework count the most, result marks count less, and each complaint about the student takes 10% off. The report resets every Monday.</p></div>'
+ +(x.img?'<div class="card"><h3>Report Card Picture</h3><img class="full" src="'+safeImg(x.img)+'""></div>':"")}
+
+/* v1.44 saal ka data save + PDF share (sirf principal).
+   31 December ko principal app khole to banner + ek phone
+   notification aati hai ke poore saal ka data save kar lo —
+   students ki poore saal ki attendance aur teachers ka poore
+   saal ka punch. Principal More > Year Data se abhi bhi (test
+   ke liye, 31 Dec ka wait kiye baghair) save aur PDF share kar
+   sakti hai. Save karne par snapshot Saved Years mein rehta hai
+   (cloud sync hota hai), Share PDF se asal PDF file ban kar
+   Android share sheet khulti hai. Push server nahi hai, is liye
+   band app mein 31 Dec ki notification foran nahi aayegi; app
+   khulne par banner + notification aayegi. */
+function yearSummary(year){year=+year||new Date().getFullYear();var ys=String(year);
+ var students=DB.users.filter(function(u){return u.role==="Student"}).map(function(u){
+  var p=0,a=0;Object.keys(DB.attendance||{}).forEach(function(k){
+   if(k.slice(0,4)!==ys)return;var st=(DB.attendance[k]||{})[u.username];
+   if(st==="P")p++;else if(st==="A")a++});
+  return{username:u.username,name:prof(u.username).name||u.name,cls:u.cls||null,
+   present:p,absent:a,pct:(p+a)?Math.round(p*100/(p+a)):null}})
+  .sort(function(x,y){return (x.cls||0)-(y.cls||0)||String(x.name).localeCompare(String(y.name))});
+ /* Teacher percentage: is saal jin dinon kisi teacher ka punch-in
+    hua (school khulne wale din), un dinon mein se teacher kitne din
+    aaya. Denominator saare teachers ke punch-in dinon ka union hai. */
+ var punchDates={};
+ DB.users.filter(function(u){return u.role==="Teacher"}).forEach(function(u){
+  var pun=DB.punch[u.username]||{};
+  Object.keys(pun).forEach(function(d){if(d.slice(0,4)===ys&&pun[d]&&pun[d].in)punchDates[d]=1})});
+ var punchTotalDays=Object.keys(punchDates).length;
+ var teachers=DB.users.filter(function(u){return u.role==="Teacher"}).map(function(u){
+  var pun=DB.punch[u.username]||{},days=0,outs=0;
+  Object.keys(pun).forEach(function(d){if(d.slice(0,4)!==ys)return;
+   if(pun[d]&&pun[d].in)days++;if(pun[d]&&pun[d].out)outs++});
+  return{username:u.username,name:prof(u.username).name||u.name,
+   subjects:subjectsText(prof(u.username),u.subject),punchDays:days,punchOuts:outs,
+   pct:punchTotalDays?Math.round(days*100/punchTotalDays):null}})
+  .sort(function(x,y){return String(x.name).localeCompare(String(y.name))});
+ return{year:year,students:students,teachers:teachers,
+  totals:{students:students.length,teachers:teachers.length,
+   studentPresent:students.reduce(function(t,x){return t+x.present},0),
+   studentAbsent:students.reduce(function(t,x){return t+x.absent},0),
+   teacherPunchDays:teachers.reduce(function(t,x){return t+x.punchDays},0),
+   teacherPunchTotalDays:punchTotalDays}}}
+function saveYearData(year){if(!me||me.role!=="Principal")return null;
+ year=+year||new Date().getFullYear();
+ var snap=yearSummary(year);snap.savedAt=Date.now();snap.savedBy=me.username;
+ DB.savedYears=DB.savedYears||{};DB.savedYears[String(year)]=snap;
+ save().then(function(ok){toast(ok?"Year "+year+" data saved":"Year data could not save. Check internet and save again.")});return snap}
+/* v1.47: Students PDF mein har class ka alag table — Class 1
+   table, phir Class 2 table, aise Class 10 tak. Class heading
+   mein likhi hoti hai, is liye har table mein sirf Name aur
+   Percentage (poore saal ki attendance percentage) hai. Har class
+   ke table mein jis student ki percentage high hai wo top par,
+   jis ki kam hai wo neeche — percentage high se low order, data
+   na ho (--) wale sab se neeche, barabar percentage par naam ke
+   order mein. Teachers PDF mein bhi sirf Name, Percentage (poore
+   saal ke punch days ki percentage), high se low order mein.
+   Tab wali line table ki row hai, Java usay border wale table
+   mein draw karta hai; har table ki pehli row header hai, aur
+   khaali line do tables ko alag karti hai. Purane saved year mein
+   teacher pct na ho to sab se zyada punch days ko total din maan
+   kar hisaab hota hai. Data na ho to percentage ki jagah --. */
+function yearPdfText(snap,mode){mode=mode||"both";var L=[];
+ function pctText(p){return p!=null?p+"%":"--"}
+ function byPctDesc(a,b){
+  if(a.pct==null&&b.pct==null)return String(a.name).localeCompare(String(b.name));
+  if(a.pct==null)return 1;
+  if(b.pct==null)return -1;
+  return b.pct-a.pct||String(a.name).localeCompare(String(b.name))}
+ L.push("LSE - Lincoln School of Education");
+ L.push("Year Data "+snap.year+(mode==="students"?" - Students":mode==="teachers"?" - Teachers":""));
+ L.push("");
+ if(mode!=="teachers"){
+  L.push("STUDENTS");
+  for(var c=1;c<=10;c++){
+   if(c>1)L.push("");
+   L.push("Class "+c);
+   L.push("Name\tPercentage");
+   var inClass=snap.students.filter(function(x){return +x.cls===c}).sort(byPctDesc);
+   if(inClass.length)inClass.forEach(function(x){
+    L.push(String(x.name).replace(/\t/g," ")+"\t"+pctText(x.pct))});
+   else L.push("No students\t--");
+  }
+  var noClass=snap.students.filter(function(x){
+   return !(+x.cls>=1&&+x.cls<=10)}).sort(byPctDesc);
+  if(noClass.length){
+   L.push("");
+   L.push("Class --");
+   L.push("Name\tPercentage");
+   noClass.forEach(function(x){
+    L.push(String(x.name).replace(/\t/g," ")+"\t"+pctText(x.pct))});
+  }
+ }
+ if(mode==="both")L.push("");
+ if(mode!=="students"){
+  var maxDays=snap.teachers.reduce(function(t,x){return Math.max(t,x.punchDays||0)},0);
+  var teachers=snap.teachers.map(function(x){
+   return{name:x.name,pct:x.pct!==undefined?x.pct:
+    (maxDays?Math.round((x.punchDays||0)*100/maxDays):null)}}).sort(byPctDesc);
+  L.push("TEACHERS");
+  L.push("Name\tPercentage");
+  if(teachers.length)teachers.forEach(function(x){
+   L.push(String(x.name).replace(/\t/g," ")+"\t"+pctText(x.pct))});
+  else L.push("No teachers\t--");
+ }
+ return L.join("\n")}
+var yearShareYear=null,yearShareBoth=false;
+function openYearShare(year){yearShareYear=+year;yearShareBoth=false;render()}
+function shareYearMode(mode){
+ if(mode==="both"){yearShareBoth=true;render();return false}
+ return shareYearPdf(yearShareYear,mode)}
+function shareYearBoth(split){return shareYearPdf(yearShareYear,"both",split)}
+function yearShareBox(year){
+ if(yearShareYear!==+year)return "";
+ var h='<div style="margin-top:10px"><p class="muted">Share PDF: choose Students, Teachers or Both.</p>'
+  +'<button class="btn small" style="width:auto" onclick="shareYearMode(\'students\')">Students PDF</button> '
+  +'<button class="btn small" style="width:auto" onclick="shareYearMode(\'teachers\')">Teachers PDF</button> '
+  +'<button class="btn small" style="width:auto" onclick="shareYearMode(\'both\')">Both</button>';
+ if(yearShareBoth)h+='<p class="muted" style="margin-top:10px">Both: one PDF or two PDFs?</p>'
+  +'<button class="btn small" style="width:auto" onclick="shareYearBoth(\'one\')">Both in one PDF</button> '
+  +'<button class="btn small" style="width:auto" onclick="shareYearBoth(\'two\')">Both in two PDFs</button>';
+ return h+'</div>'}
+function shareYearPdf(year,mode,split){if(!me||me.role!=="Principal")return false;
+ year=+year||new Date().getFullYear();mode=mode||"both";
+ var snap=(DB.savedYears||{})[String(year)]||yearSummary(year);
+ if(!snap.savedAt)snap.savedAt=Date.now();
+ if(mode==="both"&&split==="two"){
+  var st=yearPdfText(snap,"students"),tt=yearPdfText(snap,"teachers");
+  if(window.Android&&Android.sharePdfs){
+   try{if(Android.sharePdfs("LSE Year Data "+year,
+    "LSE-Year-Data-"+year+"-Students.pdf",st,
+    "LSE-Year-Data-"+year+"-Teachers.pdf",tt))return true}catch(e){}}
+  toast("Two PDF share is not available on this device");return false}
+ var text=yearPdfText(snap,mode);
+ var suffix=mode==="students"?"-Students":mode==="teachers"?"-Teachers":"";
+ if(window.Android&&Android.sharePdf){
+  try{if(Android.sharePdf("LSE Year Data "+year,"LSE-Year-Data-"+year+suffix+".pdf",text))return true}catch(e){}}
+ if(navigator.share){navigator.share({title:"LSE Year Data "+year,text:text}).catch(function(){});return true}
+ toast("PDF share is not available on this device");return false}
+function yearSaveDue(now){now=now||new Date();
+ return now.getMonth()===11&&now.getDate()===31}
+function yearSaveBanner(){if(!me||me.role!=="Principal"||screen==="login"||screen==="gate"||screen==="yearData")return "";
+ if(!yearSaveDue())return "";
+ var y=new Date().getFullYear();
+ if((DB.savedYears||{})[String(y)])return "";
+ return '<div class="row" style="cursor:pointer;padding:10px 14px;margin-bottom:10px;border:1px solid #f59e0b;border-radius:14px" onclick="go(\'yearData\')"><span><b>Save year data</b> <span class="muted">\u00b7 31 December: save the full year '+y+' attendance and punch data</span></span><b>\u203a</b></div>'}
+function yearNotifyCheck(){if(!me||me.role!=="Principal")return;
+ var now=new Date(),y=now.getFullYear();
+ if((DB.savedYears||{})[String(y)])return;
+ var day=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+ var key="pro_year_notify_"+me.username+"_"+day,seen=null;
+ try{seen=localStorage.getItem(key)}catch(e){}
+ if(seen)return;
+ try{localStorage.setItem(key,"1")}catch(e){}
+ phoneNotify("Save year data",(yearSaveDue(now)?"31 December: ":"")+"Save the full year "+y+" student attendance and teacher punch data from More > Year Data.")}
+function vYearData(){if(!isBoss())return "";
+ var y=new Date().getFullYear(),cur=yearSummary(y);
+ var saved=Object.keys(DB.savedYears||{}).sort().reverse();
+ function rows(list,fn){return list.length?list.map(fn).join(""):'<p class="muted">No record yet.</p>'}
+ return '<div class="card"><h2>Year Data</h2>'
+ +(isOwner()?'<p class="muted">Full year view: students year attendance and teachers year punch.</p>':'<p class="muted">Save the full year data: students year attendance and teachers year punch. On 31 December a banner and notification will remind you. You can save and share now for testing.</p>')
+ +'<div class="row"><span class="muted">Year</span><b>'+y+'</b></div>'
+ +'<div class="row"><span class="muted">Students</span><b>'+cur.totals.students+' \u00b7 '+cur.totals.studentPresent+' present \u00b7 '+cur.totals.studentAbsent+' absent</b></div>'
+ +'<div class="row"><span class="muted">Teachers</span><b>'+cur.totals.teachers+' \u00b7 '+cur.totals.teacherPunchDays+' punch days</b></div>'
+ +((DB.savedYears||{})[String(y)]?'<p class="muted">Year '+y+' is saved. Saving again updates it with the latest data.</p>':"")
+ +(isOwner()?"":'<button class="btn" onclick="saveYearData('+y+')">Save year data</button>'
+ +'<button class="btn btn2" onclick="openYearShare('+y+')">Share PDF</button>'+yearShareBox(y))+'</div>'
+ +'<div class="card"><h3>Saved Years</h3>'
+ +(saved.length?saved.map(function(yy){var sn=DB.savedYears[yy];
+   return '<div class="row"><span><b>Year '+esc(yy)+'</b><div class="muted">Saved '
+   +esc(new Date(sn.savedAt||0).toLocaleString())+' \u00b7 '+sn.totals.students+' students \u00b7 '
+   +sn.totals.teachers+' teachers</div></span>'
+   +(isOwner()?"":'<button class="btn small" style="width:auto" onclick="openYearShare('+yy+')">Share PDF</button>')+'</div>'+(isOwner()?"":yearShareBox(yy))}).join("")
+  :'<p class="muted">'+(isOwner()?"No saved year yet.":"No saved year yet. Tap Save year data above.")+'</p>')
+ +'</div>'
+ +'<div class="card"><h3>Students \u00b7 Year '+y+' Attendance</h3>'
+ +rows(cur.students,function(x){return '<div class="row"><span><b>'+esc(x.name)+'</b><div class="muted">'
+  +(x.cls?"Class "+x.cls:"")+'</div></span><b>'+x.present+' present \u00b7 '+x.absent+' absent'
+  +(x.pct!=null?" \u00b7 "+x.pct+"%":"")+'</b></div>'})
+ +'</div>'
+ +'<div class="card"><h3>Teachers \u00b7 Year '+y+' Punch</h3>'
+ +rows(cur.teachers,function(x){return '<div class="row"><span><b>'+esc(x.name)+'</b><div class="muted">'
+  +esc(x.subjects||"")+'</div></span><b>'+x.punchDays+' punch days</b></div>'})
+ +'</div>'}
+
+/* v1.35 pull-to-refresh: sirf screen ke top par (scrollY 0) neeche
+   kheenchne se chalta hai, taake normal scroll se takrao na ho.
+   Kheenchne par upar indicator aata hai, chhorne par cloud se fresh
+   data load hokar screen dobara render hoti hai. Login/home sab
+   screens par kaam karta hai. Dropdown sheet khuli ho, splash chal
+   raha ho, ya form field par ungli ho to pull shuru nahi hota.
+   Typed draft render ke draft-preservation se waisa hi rehta hai. */
+var ptrStartY=null,ptrStartX=null,ptrDist=0,ptrPulling=false,ptrRefreshing=false,ptrSuppressClickUntil=0;
+function ptrEl(){return document.getElementById("ptr")}
+function ptrShow(dist,text,spinning){var el=ptrEl();if(!el)return;
+ el.style.opacity=dist>4?"1":"0";
+ el.style.transform="translateX(-50%) translateY("+(-70+dist)+"px)";
+ el.classList.toggle("spinning",!!spinning);
+ var sp=el.querySelector(".ptrSpin");
+ if(sp&&!spinning)sp.style.transform="rotate("+(dist*4)+"deg)";
+ if(sp&&spinning)sp.style.transform="";
+ var t=document.getElementById("ptrText");if(t&&text)t.textContent=text}
+function ptrHide(){var el=ptrEl();if(!el)return;
+ el.style.transition="transform .25s ease,opacity .25s ease";
+ ptrShow(0,"Pull to refresh",false);
+ setTimeout(function(){el.style.transition=""},280)}
+function ptrRefresh(){if(ptrRefreshing)return Promise.resolve();ptrRefreshing=true;
+ ptrShow(64,"Refreshing...",true);
+ var started=Date.now();
+ return load().then(function(){render()}).catch(function(){render()}).then(function(){
+  var wait=Math.max(0,650-(Date.now()-started));
+  return new Promise(function(res){setTimeout(res,wait)})}).then(function(){
+  ptrRefreshing=false;ptrHide();
+  toast(navigator.onLine===false?"No internet. Showing saved data.":"Refreshed")})}
+document.addEventListener("touchstart",function(e){
+ if(ptrRefreshing||e.touches.length!==1){ptrStartY=null;return}
+ if((window.scrollY||document.documentElement.scrollTop||0)>0){ptrStartY=null;return}
+ if(document.getElementById("splash")||document.querySelector("#ddOverlay")){ptrStartY=null;return}
+ var t=e.target;
+ if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||"")){ptrStartY=null;return}
+ ptrStartY=e.touches[0].clientY;ptrStartX=e.touches[0].clientX;ptrDist=0;ptrPulling=false;
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+ if(ptrStartY==null||ptrRefreshing||e.touches.length!==1)return;
+ var dy=e.touches[0].clientY-ptrStartY,dx=e.touches[0].clientX-ptrStartX;
+ if(!ptrPulling){
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>12){ptrStartY=null;return}
+  if(dy<=8)return;
+  if((window.scrollY||document.documentElement.scrollTop||0)>0){ptrStartY=null;return}
+  ptrPulling=true}
+ if(dy<=0){ptrDist=0;ptrShow(0,"Pull to refresh",false);return}
+ e.preventDefault();
+ ptrDist=Math.min(92,dy*0.55);
+ ptrShow(ptrDist,ptrDist>=54?"Release to refresh":"Pull to refresh",false);
+},{passive:false});
+function ptrEnd(){if(ptrStartY==null)return;
+ var go=ptrPulling&&ptrDist>=54;
+ if(ptrPulling)ptrSuppressClickUntil=Date.now()+350;
+ ptrStartY=null;ptrPulling=false;ptrDist=0;
+ if(go)ptrRefresh();else if(!ptrRefreshing)ptrHide()}
+document.addEventListener("touchend",ptrEnd,{passive:true});
+document.addEventListener("touchcancel",ptrEnd,{passive:true});
+document.addEventListener("click",function(e){
+ if(Date.now()<ptrSuppressClickUntil){e.preventDefault();e.stopPropagation()}},true);
+
+/* startup load Phase2 wiring ke baad neeche hai (P2 pehle define ho) */
+/* App dobara saamne aaye to account check jaldi ho jaye (delete hua
+   account atka na rahe), lekin har tap par cloud load na ho. */
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&me){checkAccount(true);fastNotifyCheck(true);if(Date.now()-lastLoadAt>10000)load()}});window.addEventListener("focus",function(){if(me){checkAccount(false);fastNotifyCheck(false)}});setOfflineBar();setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classList.add("hide");setTimeout(function(){sp.remove();},360);}},2200);
+
+/* LSE Phase 2 auth + data layer (single copy, wired below).
+   Replaces legacy lse_data access and plain/hash password check.
+   Login: username -> username@lse.local via Supabase Auth. Session JWT is the
+   only credential; RLS decides what each role can read/write. Publishable key
+   alone (no login) reads nothing from Phase 2 tables. */
+(function (global) {
+  "use strict";
+  var SUPABASE_URL = "https://kccddjggtcylyyqjkmze.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_J65tHBdSPCTIaf6xrmI_uw_fDaSr3BH";
+  var SESSION_KEY = "pro_auth_session";
+
+  function emailFor(username) { return String(username).trim().toLowerCase() + "@lse.local"; }
+  function session() {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+  function headers(extra) {
+    var s = session();
+    var h = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    h.Authorization = "Bearer " + (s && s.access_token ? s.access_token : SUPABASE_ANON_KEY);
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function authFetch(path, body) {
+    return fetch(SUPABASE_URL + "/auth/v1" + path, {
+      method: "POST", headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); });
+  }
+  // Returns {ok:true, profile} or {ok:false, message} — offline message != wrong password.
+  function signIn(username, password) {
+    return authFetch("/token?grant_type=password", { email: emailFor(username), password: password })
+      .then(function (r) {
+        if (!r.ok) return { ok: false, message: "Wrong username or password" };
+        saveSession({ access_token: r.body.access_token, refresh_token: r.body.refresh_token,
+          expires_at: r.body.expires_at, user_id: r.body.user && r.body.user.id });
+        return rest("profiles?select=*&id=eq." + encodeURIComponent(r.body.user.id)).then(function (rows) {
+          if (!rows || !rows[0]) { saveSession(null); return { ok: false, message: "Account not set up. Contact the school office." }; }
+          var s0 = session(); if (s0) { s0.epoch = rows[0].session_epoch || 0; saveSession(s0); }
+          return { ok: true, profile: profileToUser(rows[0]) };
+        });
+      })
+      .catch(function () { return { ok: false, message: "Could not connect. Check your internet." }; });
+  }
+  function refreshIfNeeded() {
+    var s = session();
+    if (!s || !s.refresh_token) return Promise.resolve(false);
+    if (s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(true);
+    return authFetch("/token?grant_type=refresh_token", { refresh_token: s.refresh_token })
+      .then(function (r) {
+        if (!r.ok) { saveSession(null); return false; }
+        var oldS = session();
+        saveSession({ access_token: r.body.access_token, refresh_token: r.body.refresh_token,
+          expires_at: r.body.expires_at, user_id: r.body.user && r.body.user.id,
+          epoch: oldS ? oldS.epoch : undefined });
+        return true;
+      }).catch(function () { return true; }); // offline: keep session, do not log out
+  }
+  function signOut() {
+    var s = session(); saveSession(null);
+    if (!s) return Promise.resolve();
+    return fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + s.access_token } })
+      .catch(function () {});
+  }
+  function rest(path, opts) {
+    opts = opts || {};
+    return refreshIfNeeded().then(function () {
+      return fetch(SUPABASE_URL + "/rest/v1/" + path, {
+        method: opts.method || "GET", cache: "no-store",
+        headers: headers(opts.prefer ? { Prefer: opts.prefer } : null),
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+      });
+    }).then(function (r) {
+      if (r.status === 401) { saveSession(null); throw new Error("session-expired"); }
+      if (!r.ok) return r.text().then(function (t) { throw new Error("rest " + r.status + " " + t); });
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+  function profileToUser(p) {
+    return { username: p.username, name: p.name, role: p.role, cls: p.cls,
+      subject: p.subject, subjects: p.subjects || [], teachClasses: p.teach_classes || [],
+      classTeacher: p.class_teacher, demo: !!p.demo,
+      dob: p.birthday_md ? "2000-" + p.birthday_md : null, sessionEpoch: p.session_epoch || 0 };
+  }
+  // Load Phase 2 tables into the existing DB shape so screens stay unchanged.
+  function loadPhase2(DB) {
+    var tables = ["profiles", "profile_details", "diary", "notices", "complaints", "leaves",
+      "events", "homework", "homework_ticks", "attendance", "punch", "results",
+      "pictures", "timetables", "school_settings", "year_data", "deleted_records"];
+    return Promise.all(tables.map(function (t) {
+      return rest(t === "school_settings" ? t + "?select=id,school_time,updated_at" : t + "?select=*");
+    })).then(function (r) {
+      var m = {}; tables.forEach(function (t, i) { m[t] = r[i] || []; });
+      DB.users = m.profiles.map(profileToUser);
+      DB.profiles = {}; m.profile_details.forEach(function (d) {
+        DB.profiles[d.username] = Object.assign({}, d.details, { done: d.done }); });
+      ["diary", "notices", "complaints", "leaves", "events", "homework"].forEach(function (k) {
+        DB[k] = m[k].map(function (row) { var x=row.payload||{}; if(row.by_username){x.byUser=row.by_username;} return x; }); });
+      m.homework_ticks.forEach(function (t) {
+        var hw = DB.homework.filter(function (x) { return x.id === t.homework_id; })[0];
+        if (hw) { hw.done = hw.done || {}; if (t.done) hw.done[t.username] = t.at_ms || true; } });
+      DB.attendance = {}; m.attendance.forEach(function (a) {
+        var key = a.day + "|" + a.cls; DB.attendance[key] = DB.attendance[key] || {};
+        DB.attendance[key][a.student_username] = a.status; });
+      DB.punch = {}; m.punch.forEach(function (p) {
+        DB.punch[p.username] = DB.punch[p.username] || {}; DB.punch[p.username][p.day] = p.payload; });
+      DB.results = {}; m.results.forEach(function (x) { DB.results[x.student_username] = x.payload; });
+      DB.pictures = {}; m.pictures.forEach(function (x) { DB.pictures[x.key] = x.payload; });
+      DB.tt = {}; m.timetables.forEach(function (x) { DB.tt[x.username] = x.payload; });
+      if (m.school_settings[0]) DB.schoolTime = m.school_settings[0].school_time;
+      DB.savedYears = (m.year_data && m.year_data[0] && m.year_data[0].saved_years) || {};
+      DB.deleted = {}; m.deleted_records.forEach(function (d) { DB.deleted[d.id] = d.deleted_at_ms; });
+      return DB;
+    });
+  }
+  // Panel-only: account actions go through Edge Function (Admin session required).
+  function adminAction(body) {
+    return refreshIfNeeded().then(function () {
+      return fetch(SUPABASE_URL + "/functions/v1/admin-users", {
+        method: "POST", headers: headers(), body: JSON.stringify(body),
+      });
+    }).then(function (r) { return r.json().then(function (j) {
+      if (!r.ok) throw new Error(j.error || ("admin " + r.status)); return j; }); });
+  }
+
+  global.LSEPhase2 = { emailFor: emailFor, signIn: signIn, signOut: signOut,
+    refreshIfNeeded: refreshIfNeeded, rest: rest, loadPhase2: loadPhase2,
+    adminAction: adminAction, profileToUser: profileToUser, session: session };
+  if (typeof module !== "undefined" && module.exports) module.exports = global.LSEPhase2;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* LSE Phase 2 wiring: screens/roles unchanged, data from Phase 2
+   tables via Supabase Auth + RLS. No legacy lse_data access. */
+var P2=LSEPhase2,P2snap=null,P2saving=false;
+function p2rows(){
+ var m={diary:{},homework:{},notices:{},complaints:{},leaves:{},events:{},
+  homework_ticks:{},attendance:{},punch:{},results:{},pictures:{},timetables:{},
+  profile_details:{},school_settings:{},year_data:{},deleted_records:{}};
+ ["diary","homework","notices","complaints","leaves","events"].forEach(function(k){
+  (DB[k]||[]).forEach(function(x){if(!x||!x.id)return;
+   var row={id:String(x.id),payload:x};
+   if(k==="diary"||k==="homework"){row.cls=x.cls||null;row.subject=x.subject||null}
+   if(k==="homework")row.diary_id=x.diaryId||null;
+   if(k==="notices")row.cls=x.cls||null;
+   m[k][row.id]=row})});
+ (DB.homework||[]).forEach(function(h){Object.keys(h.done||{}).forEach(function(u){
+  if((h.undone||{})[u]>=(h.done[u]===true?1:+h.done[u]||1))return;
+  m.homework_ticks[h.id+"|"+u]={homework_id:String(h.id),username:u,done:true,
+   at_ms:h.done[u]===true?0:+h.done[u]||0}})});
+ Object.keys(DB.attendance||{}).forEach(function(key){var p=key.split("|");
+  Object.keys(DB.attendance[key]||{}).forEach(function(u){var s=DB.attendance[key][u];
+   if(s==="P"||s==="A")m.attendance[key+"|"+u]={day:p[0],cls:+p[1],student_username:u,status:s}})});
+ Object.keys(DB.punch||{}).forEach(function(u){Object.keys(DB.punch[u]||{}).forEach(function(day){
+  m.punch[u+"|"+day]={username:u,day:day,payload:DB.punch[u][day]}})});
+ Object.keys(DB.results||{}).forEach(function(u){
+  m.results[u]={student_username:u,payload:DB.results[u]}});
+ Object.keys(DB.pictures||{}).forEach(function(key){var p=DB.pictures[key]||{};
+  var parts=key.split("_");m.pictures[key]={key:key,cls:+parts[0]||null,
+   kind:parts.slice(1).join("_")||null,payload:p}});
+ Object.keys(DB.tt||{}).forEach(function(u){m.timetables[u]={username:u,payload:DB.tt[u]}});
+ if(me&&DB.profiles[me.username]){var s=P2.session();
+  if(s&&s.user_id)m.profile_details[me.username]={user_id:s.user_id,username:me.username,
+   details:DB.profiles[me.username],done:!!DB.profiles[me.username].done}}
+ m.school_settings["1"]={id:1,school_time:DB.schoolTime};
+ m.year_data["1"]={id:1,saved_years:DB.savedYears||{}};
+ Object.keys(DB.deleted||{}).forEach(function(id){
+  var _s=P2.session();m.deleted_records[id]={id:id,deleted_at_ms:+DB.deleted[id]||0,by_user:_s?_s.user_id:null}});
+ return m}
+function p2snapshot(){var rows=p2rows(),snap={};
+ Object.keys(rows).forEach(function(t){snap[t]={};
+  Object.keys(rows[t]).forEach(function(k){snap[t][k]=JSON.stringify(rows[t][k])})});
+ P2snap=snap}
+function p2canWrite(t,row){
+ if(!me)return false;var r=me.role;
+ if(t==="diary"||t==="homework")return r==="Teacher"&&row.payload.byUser===me.username;
+ if(t==="notices"||t==="events")return r==="Principal"||(r==="Teacher"&&row.payload.byUser===me.username);
+ if(t==="complaints")return row.payload.byUser===me.username;
+ if(t==="leaves")return r==="Principal"||row.payload.byUser===me.username;
+ if(t==="homework_ticks")return r==="Student"&&row.username===me.username;
+ if(t==="attendance")return r==="Principal"||(r==="Teacher"&&teachesCls(row.cls));
+ if(t==="punch")return row.username===me.username&&(r==="Teacher"||r==="Principal");
+ if(t==="results"){if(r==="Principal")return true;if(r!=="Teacher")return false;
+  var _su=userByName(row.student_username);return !!_su&&teachesCls(_su.cls)}
+ if(t==="pictures")return r==="Principal"||(r==="Teacher"&&teachesCls(row.cls));
+ if(t==="timetables")return r==="Teacher"&&row.username===me.username;
+ if(t==="profile_details")return r!=="Owner"&&row.username===me.username;
+ if(t==="school_settings"||t==="year_data")return r==="Principal";
+ if(t==="deleted_records"){if(r==="Principal")return true;var _id=String(row.id||"");
+  if(_id.indexOf("picture:")===0)return r==="Teacher"&&teachesCls(parseInt(_id.slice(8),10));
+  if(_id.indexOf("resultpic:")===0){if(r!=="Teacher")return false;var _rs=userByName(_id.slice(10));return !!_rs&&teachesCls(_rs.cls)}
+  return r==="Teacher"||r==="Student"}
+ return false}
+function p2conflict(t){return {diary:"id",homework:"id",notices:"id",complaints:"id",
+ leaves:"id",events:"id",homework_ticks:"homework_id,username",
+ attendance:"day,cls,student_username",punch:"username,day",results:"student_username",
+ pictures:"key",timetables:"username",profile_details:"user_id",school_settings:"id",year_data:"id",
+ deleted_records:"id"}[t]}
+function p2upsert(t,entries){
+ if(!entries.length)return Promise.resolve([]);
+ if(t==="school_settings"||t==="year_data"){
+  return Promise.all(entries.map(function(e){
+   return P2.rest(t+"?id=eq.1",{method:"PATCH",prefer:"return=minimal",
+    body:t==="school_settings"?{school_time:e.row.school_time}:{saved_years:e.row.saved_years}})
+    .then(function(){return null}).catch(function(){return e.key})}))
+   .then(function(r){return r.filter(Boolean)})}
+ var rows=entries.map(function(e){return e.row});
+ return P2.rest(t+"?on_conflict="+p2conflict(t),
+  {method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:rows})
+  .then(function(){return []})
+  .catch(function(){
+   /* ek kharab row poori class ki attendance na rokay: ek ek karke dobara */
+   return Promise.all(entries.map(function(e){
+    return P2.rest(t+"?on_conflict="+p2conflict(t),
+     {method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:[e.row]})
+     .then(function(){return null}).catch(function(){return e.key})}))
+    .then(function(r){return r.filter(Boolean)})})}
+function p2delete(t,key,row){
+ var q=null;
+ if(t==="homework_ticks")q="homework_id=eq."+encodeURIComponent(row.homework_id)+
+  "&username=eq."+encodeURIComponent(row.username);
+ else if(t==="attendance")q="day=eq."+row.day+"&cls=eq."+row.cls+
+  "&student_username=eq."+encodeURIComponent(row.student_username);
+ else if(["diary","homework","notices","complaints","leaves","events"].indexOf(t)>=0)
+  q="id=eq."+encodeURIComponent(row.id);
+ else if(t==="results")q="student_username=eq."+encodeURIComponent(row.student_username);
+ else if(t==="pictures")q="key=eq."+encodeURIComponent(row.key);
+ else if(t==="timetables")q="username=eq."+encodeURIComponent(row.username);
+ else if(t==="punch")q="username=eq."+encodeURIComponent(row.username)+"&day=eq."+row.day;
+ else if(t==="profile_details")q="user_id=eq."+encodeURIComponent(row.user_id);
+ else return Promise.resolve(true);
+ return P2.rest(t+"?"+q,{method:"DELETE",prefer:"return=minimal"})
+  .then(function(){return true}).catch(function(){return false})}
+function p2dirty(){
+ if(!P2snap)return false;var rows=p2rows();
+ return Object.keys(rows).some(function(t){
+  var old=P2snap[t]||{};
+  return Object.keys(rows[t]).some(function(k){
+   return old[k]!==JSON.stringify(rows[t][k])&&p2canWrite(t,rows[t][k])})||
+   Object.keys(old).some(function(k){return !rows[t][k]})})}
+var P2loadGuard=false;
+function load(){lastLoadAt=Date.now();
+ if(!P2.session()){me=null;localStorage.removeItem("pro_me");screen="login";render();
+  return Promise.resolve()}
+ if(!P2loadGuard&&P2snap&&p2dirty()){
+  /* unsaved local kaam (maslan attendance) server load se na mitay */
+  P2loadGuard=true;
+  return save(true).then(function(ok){P2loadGuard=false;
+   if(!ok){if(screen!=="attendance")render();return}
+   return load()})}
+ return P2.loadPhase2(DB).then(function(){
+  var mine=DB.users.filter(function(u){return me&&u.username===me.username})[0];
+  if(me&&!mine){forceLogoutRemoved();return}
+  if(mine)me=Object.assign({},me,mine);
+  cleanup();ensureDiaryHomework();p2snapshot();
+  if(attOutboxApply()){save(true).then(function(ok){if(ok)attOutboxClear()})}
+  if(screen!=="attendance")render();noticeNotify();yearNotifyCheck();
+ }).catch(function(e){
+  if(e&&e.message==="session-expired"){forceLogoutRemoved();return}
+  if(screen!=="attendance")render()})}
+var P2saveQueued=false,P2saveWaiters=[];
+function save(noRender){cleanup();ensureDiaryHomework();
+ if(!me||!P2.session()){if(!noRender)render();return Promise.resolve(false)}
+ if(P2saving){P2saveQueued=true;
+  return new Promise(function(res){P2saveWaiters.push(res)})}
+ P2saving=true;
+ var rows=p2rows(),jobs=[],old=P2snap||{},newsnap={};
+ Object.keys(rows).forEach(function(t){
+  newsnap[t]=Object.assign({},old[t]||{});
+  var changed=[];
+  Object.keys(rows[t]).forEach(function(k){
+   if((!old[t]||old[t][k]!==JSON.stringify(rows[t][k]))&&p2canWrite(t,rows[t][k]))
+    changed.push({key:k,row:rows[t][k]})});
+  if(changed.length)jobs.push(p2upsert(t,changed).then(function(failed){
+   changed.forEach(function(e){
+    if(failed.indexOf(e.key)<0)newsnap[t][e.key]=JSON.stringify(e.row)});
+   return failed.length===0}));
+  Object.keys(old[t]||{}).forEach(function(k){
+   if(!rows[t][k])jobs.push(p2delete(t,k,JSON.parse(old[t][k])).then(function(ok){
+    if(ok)delete newsnap[t][k];return ok}))})});
+ return Promise.all(jobs).then(function(res){
+  P2saving=false;P2snap=newsnap;
+  var ok=res.every(Boolean);if(ok)attOutboxClear();
+  if(!ok)toast("Some changes could not save online. Keep the app open, check internet and save again.");
+  if(!noRender)render();
+  if(P2saveQueued){P2saveQueued=false;var w=P2saveWaiters;P2saveWaiters=[];
+   return save(noRender).then(function(ok2){w.forEach(function(f){f(ok2)});return ok2})}
+  return ok})}
+function checkAccount(force){if(!me||acctChecking||!P2.session())return Promise.resolve();
+ if(!force&&Date.now()-lastAcctCheckAt<8000)return Promise.resolve();
+ lastAcctCheckAt=Date.now();acctChecking=true;
+ return P2.rest("profiles?select=username,role,session_epoch&id=eq."+
+  encodeURIComponent(P2.session().user_id)).then(function(rows){
+  acctChecking=false;if(me&&(!rows||!rows[0]))forceLogoutRemoved();
+  else if(me&&rows[0]&&(rows[0].session_epoch||0)!==(P2.session().epoch||0)){forceLogoutRemoved();toast("Your password was changed. Please log in again.")}
+ }).catch(function(e){acctChecking=false;
+  if(e&&e.message==="session-expired"&&me)forceLogoutRemoved()})}
+function fastNotifyCheck(force){if(!me||notifyChecking||!P2.session())return Promise.resolve();
+ if(!force&&Date.now()-lastNotifyCheckAt<8000)return Promise.resolve();
+ lastNotifyCheckAt=Date.now();notifyChecking=true;
+ return Promise.all(["diary","notices","complaints","leaves"].map(function(t){
+  return P2.rest(t+"?select=payload").catch(function(){return null})}))
+ .then(function(r){notifyChecking=false;if(!me)return;
+  ["diary","notices","complaints","leaves"].forEach(function(k,i){
+   if(r[i])DB[k]=mergeArr(DB[k],r[i].map(function(x){return x.payload}))});
+  cleanup();ensureDiaryHomework();noticeNotify()})
+ .catch(function(){notifyChecking=false})}
+function doLogin(){var u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+ if(!u||!p){toast("Write username and password");return}
+ P2.signIn(u,p).then(function(r){
+  if(!r.ok){toast(r.message);return}
+  if(r.profile.role==="Admin"){P2.signOut();
+   toast("Admin login is for the HBT Pro Panel app.");return}
+  clearDrafts(["lu","lp"]);me=r.profile;
+  localStorage.setItem("pro_me",JSON.stringify(me));
+  hist=[];screen="home";arg=null;
+  load().then(function(){render();noticeNotify()})})}
+function logout(){P2.signOut();me=null;P2snap=null;clearDrafts();pendingPics={};
+ gatePic=null;localStorage.removeItem("pro_me");screen="login";hist=[];render()}
+function forceLogoutRemoved(){P2.signOut();me=null;P2snap=null;clearDrafts();
+ pendingPics={};gatePic=null;try{localStorage.removeItem("pro_me")}catch(e){}
+ screen="login";arg=null;hist=[];render();
+ toast("Your account was removed. Please contact the school office.")}
+if(!P2.session()){me=null;localStorage.removeItem("pro_me");screen="login"}
+load();setInterval(load,45000);setInterval(function(){checkAccount(false);fastNotifyCheck(false)},12000);
+
+</script></body></html>
