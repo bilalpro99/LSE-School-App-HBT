@@ -5,47 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LSE School App - Download</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#4a0e12;color:#fff;text-align:center}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 48px}
-.badge{display:inline-block;border:2px solid #d4af37;color:#d4af37;border-radius:999px;padding:6px 18px;letter-spacing:2px;font-weight:bold}
-h1{font-size:44px;margin:18px 0 6px;color:#f5d76e}.sub{font-size:18px;opacity:.92}
-.card{background:#fff;color:#331013;border-radius:18px;padding:26px;margin:26px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-h2{color:#6b1119;margin-top:0}ul{line-height:1.9;font-size:17px}ol{line-height:1.9;font-size:17px}
-.btn{display:block;background:linear-gradient(180deg,#f5d76e,#d4af37);color:#4a0e12;font-size:26px;font-weight:bold;text-decoration:none;padding:20px;border-radius:14px;margin:26px 0 10px;border:3px solid #fff3c4}
-.ver{opacity:.9}.foot{margin-top:30px;color:#f5d76e;font-size:18px;line-height:1.7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff8ec;color:#331013}
+.hero{background:radial-gradient(circle at 80% 10%,#a51c2d 0,#6b1119 42%,#3d090f 100%);color:#fff;padding:44px 20px 54px;border-bottom:6px solid #d4af37}
+.wrap{max-width:1080px;margin:0 auto}.heroGrid{display:flex;gap:36px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.left{flex:1 1 520px}.badge{display:inline-block;border:2px solid #d4af37;color:#f5d76e;border-radius:999px;padding:7px 18px;letter-spacing:3px;font-weight:bold;font-size:13px}
+h1{font-size:64px;line-height:1.02;margin:18px 0 10px;color:#f5d76e}.tag{font-size:20px;line-height:1.55;max-width:560px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.chip{background:rgba(255,255,255,.14);border:1px solid #d4af37;color:#fff;padding:9px 16px;border-radius:999px;font-weight:bold}
+.btn{display:inline-block;background:linear-gradient(180deg,#ffe58a,#d4af37);color:#4a0e12;font-size:27px;font-weight:bold;text-decoration:none;padding:19px 34px;border-radius:16px;border:3px solid #fff3c4;box-shadow:0 12px 28px rgba(0,0,0,.35);margin:8px 10px 8px 0}
+.copy{background:transparent;color:#f5d76e;border:2px solid #d4af37;font-size:17px;font-weight:bold;padding:16px 22px;border-radius:16px;cursor:pointer}
+.ver{opacity:.92;margin-top:10px}
+.phone{width:250px;height:500px;background:#111;border-radius:38px;padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(3deg);margin:0 auto}
+.screen{height:100%;background:linear-gradient(180deg,#6b1119,#3d090f);border-radius:28px;padding:22px 16px;color:#fff;text-align:center;overflow:hidden}
+.notch{width:90px;height:18px;background:#111;border-radius:0 0 12px 12px;margin:-22px auto 18px}
+.logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(180deg,#ffe58a,#d4af37);color:#4a0e12;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:8px auto}
+.screen h3{color:#f5d76e;margin:8px 0 4px;font-size:23px}.screen p{font-size:13px;opacity:.9}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.mini div{background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.7);border-radius:13px;padding:12px 4px;font-size:13px;font-weight:bold}
+.mini span{display:block;font-size:21px;margin-bottom:4px}
+section{padding:44px 20px}h2{color:#6b1119;font-size:36px;text-align:center;margin:0 0 8px}.lead{text-align:center;font-size:18px;color:#6b4a4d;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #efd9a7;border-top:5px solid #d4af37;border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(107,17,25,.10)}
+.card .icon{font-size:34px}.card h3{color:#6b1119;margin:10px 0 6px}.card p{line-height:1.55;color:#5a3a3d;margin:0}
+.steps{background:#6b1119;color:#fff}.steps h2{color:#f5d76e}.steps .lead{color:#ffe9a8}
+.stepGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.75);border-radius:18px;padding:20px;line-height:1.55}
+.num{width:38px;height:38px;border-radius:50%;background:#d4af37;color:#4a0e12;font-weight:bold;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:19px}
+footer{background:#2c060a;color:#f5d76e;text-align:center;padding:34px 20px;font-size:19px;line-height:1.7}
+@media(max-width:640px){h1{font-size:44px}.btn{font-size:23px;width:100%;text-align:center}.copy{width:100%}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="badge">HBT SERVICES</div>
+<header class="hero"><div class="wrap heroGrid">
+<div class="left">
+<div class="badge">LSE &middot; HBT SERVICES</div>
 <h1>LSE School App</h1>
-<p class="sub">The official school app for students, teachers, principal and owner - everything in one place.</p>
+<p class="tag">LSE brings students, teachers, principal and owner together in one smart app - attendance, diary, homework, timetable, notices, leave and complaints, all in your pocket.</p>
+<div class="chips"><span class="chip">&#127891; Student</span><span class="chip">&#128218; Teacher</span><span class="chip">&#127979; Principal</span><span class="chip">&#128081; Owner</span></div>
 <a class="btn" href="https://github.com/bilalpro99/LSE-School-App-HBT/releases/download/v1.68/LSE.apk">&#11015; Download App</a>
-<p class="ver">Version 1.68 &middot; Android APK &middot; Free download</p>
-<div class="card">
-<h2>Features</h2>
-<ul>
-<li>Separate logins for Student, Teacher, Principal and Owner</li>
-<li>Attendance</li>
-<li>Diary</li>
-<li>Homework</li>
-<li>Timetable</li>
-<li>Notices</li>
-<li>Leave requests</li>
-<li>Complaints</li>
-</ul>
+<button class="copy" id="copyBtn" type="button">&#128203; Copy download link</button>
+<p class="ver">LSE Version 1.68 &middot; Android APK &middot; Free download</p>
 </div>
-<div class="card">
-<h2>How to Install</h2>
-<ol>
-<li>Tap the <b>Download App</b> button above.</li>
-<li>Open the downloaded <b>LSE.apk</b> file.</li>
-<li>If asked, allow installation from this source / unknown apps.</li>
-<li>Tap <b>Install</b> and wait for it to finish.</li>
-<li>Open <b>LSE School App</b> and log in with your account.</li>
-</ol>
-</div>
-<p class="foot">HBT Services<br>Best Wishes</p>
-</div>
+<div class="phone"><div class="screen"><div class="notch"></div><div class="logo">LSE</div><h3>LSE School App</h3><p>Welcome to LSE</p>
+<div class="mini"><div><span>&#9989;</span>Attendance</div><div><span>&#128214;</span>Diary</div><div><span>&#9999;&#65039;</span>Homework</div><div><span>&#128336;</span>Timetable</div><div><span>&#128227;</span>Notices</div><div><span>&#128197;</span>Leave</div></div>
+<p style="margin-top:18px;color:#f5d76e;font-weight:bold">LSE &middot; Learn &middot; Grow &middot; Succeed</p>
+</div></div>
+</div></header>
+<section><div class="wrap">
+<h2>What is inside the app?</h2><p class="lead">Everything LSE needs, beautifully organised for every role.</p>
+<div class="grid">
+<div class="card"><div class="icon">&#9989;</div><h3>Attendance</h3><p>Mark and view LSE attendance quickly, day by day.</p></div>
+<div class="card"><div class="icon">&#128214;</div><h3>Diary</h3><p>Daily LSE diary updates for students and parents.</p></div>
+<div class="card"><div class="icon">&#9999;&#65039;</div><h3>Homework</h3><p>LSE homework assigned by teachers, clear and on time.</p></div>
+<div class="card"><div class="icon">&#128336;</div><h3>Timetable</h3><p>The full LSE class timetable at a glance.</p></div>
+<div class="card"><div class="icon">&#128227;</div><h3>Notices</h3><p>Important LSE notices and announcements instantly.</p></div>
+<div class="card"><div class="icon">&#128197;</div><h3>Leave</h3><p>Send and track LSE leave requests with ease.</p></div>
+<div class="card"><div class="icon">&#128172;</div><h3>Complaints</h3><p>Raise LSE complaints and follow their progress.</p></div>
+<div class="card"><div class="icon">&#128101;</div><h3>Every Role</h3><p>Separate LSE logins for Student, Teacher, Principal and Owner.</p></div>
+</div></div></section>
+<section class="steps"><div class="wrap">
+<h2>Install LSE in one minute</h2><p class="lead">Simple steps to get the LSE School App on your Android phone.</p>
+<div class="stepGrid">
+<div class="step"><div class="num">1</div>Tap the gold <b>Download App</b> button above.</div>
+<div class="step"><div class="num">2</div>Open the downloaded <b>LSE.apk</b> file.</div>
+<div class="step"><div class="num">3</div>If asked, allow installation from this source.</div>
+<div class="step"><div class="num">4</div>Tap <b>Install</b> and wait for LSE to finish.</div>
+<div class="step"><div class="num">5</div>Open <b>LSE School App</b> and log in.</div>
+</div></div></section>
+<footer>LSE School App<br>HBT Services<br>Best Wishes</footer>
+<script>
+document.getElementById('copyBtn').addEventListener('click',function(){
+var link='https://github.com/bilalpro99/LSE-School-App-HBT/releases/download/v1.68/LSE.apk';
+var btn=this;
+function done(){btn.textContent='\u2713 Link copied';setTimeout(function(){btn.innerHTML='&#128203; Copy download link';},2500);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(function(){fallback();});}else{fallback();}
+function fallback(){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+});
+</script>
 </body>
 </html>
